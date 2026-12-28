@@ -865,6 +865,46 @@
       opacity: 1;
     }
 
+    .day-pill.ideas-pill {
+      min-width: 78px;
+      border-style: dashed;
+      border-color: rgba(45, 212, 191, 0.38);
+    }
+
+    .day-pill.ideas-pill.active {
+      border-style: solid;
+      border-color: var(--accent);
+    }
+
+    .scratchpad-area {
+      width: 100%;
+      min-height: 118px;
+      background: var(--bg-secondary);
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .scratchpad-area:focus {
+      border-color: var(--accent);
+      background: #242426;
+    }
+
+    .scratchpad-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
     .day-theme-input {
       width: 100%;
       background: transparent;
@@ -1293,10 +1333,7 @@
       <!-- Offline Currency Converter Card -->
       <div class="card">
         <div class="card-header">
-          <div>
-            <h2 class="card-title">TWD ↔ USD Converter</h2>
-            <p class="card-subtitle">Works 100% offline</p>
-          </div>
+          <h2 class="card-title">TWD ↔ USD Converter</h2>
           <span class="pill">NT$ / USD</span>
         </div>
 
@@ -1435,7 +1472,7 @@
       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
         <div class="segmented" style="margin:0; flex:1;" id="itinViewToggle">
           <button class="seg-btn active" data-view="single">Single Day</button>
-          <button class="seg-btn" data-view="all">All 9 Days</button>
+          <button class="seg-btn" data-view="all">All Days</button>
         </div>
         <span class="pill pill-accent tabular" id="itinOverallProgress">0/0 done</span>
       </div>
@@ -1447,14 +1484,34 @@
     <!-- ==================== TAB 4: NOTES ==================== -->
     <section class="tab-panel" id="tab-notes">
       <div class="segmented" id="notesCategoryTabs">
-        <button class="seg-btn active" data-cat="food">Food</button>
+        <button class="seg-btn active" data-cat="general">General</button>
+        <button class="seg-btn" data-cat="food">Food</button>
         <button class="seg-btn" data-cat="transit">Transit</button>
         <button class="seg-btn" data-cat="packing">Packing</button>
       </div>
 
+      <div class="card" id="notesScratchpadCard">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <h2 class="card-title">Freeform Scratchpad</h2>
+            <p class="card-subtitle">Dump rough ideas, links, or random thoughts</p>
+          </div>
+          <span class="pill pill-accent">Unstructured</span>
+        </div>
+        <textarea
+          class="scratchpad-area"
+          id="notesScratchpadInput"
+          placeholder="Write anything here — no titles, tags, or categories needed..."
+        ></textarea>
+        <div class="scratchpad-footer">
+          <span id="notesScratchpadStatus">Auto-saves as you type</span>
+          <button class="text-btn" id="clearNotesScratchpadBtn" style="font-size:12px;">Clear</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="quick-add-row" style="margin-bottom:8px;">
-          <input class="input" type="text" id="quickNoteInput" placeholder="Quick add to Food..." />
+          <input class="input" type="text" id="quickNoteInput" placeholder="Quick add a general note..." />
           <button class="btn btn-primary" id="quickNoteAddBtn" style="padding:0 16px;">Add</button>
         </div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
@@ -1667,6 +1724,7 @@
           <div class="field" style="margin:0;">
             <label class="field-label" for="itinItemMoveDay">Move to Day</label>
             <select class="select" id="itinItemMoveDay">
+              <option value="0">Ideas (No Day Yet)</option>
               <option value="1">Day 1</option>
               <option value="2">Day 2</option>
               <option value="3">Day 3</option>
@@ -1701,6 +1759,7 @@
         <div class="field">
           <label class="field-label" for="noteCategorySelect">Category</label>
           <select class="select" id="noteCategorySelect">
+            <option value="general">General (Unstructured)</option>
             <option value="food">Food</option>
             <option value="transit">Transit (MRT / EasyCard)</option>
             <option value="packing">Packing &amp; Reminders</option>
@@ -1800,6 +1859,7 @@
       };
 
       const DEFAULT_DAY_HINTS = {
+        0: 'Wishlist places, events & ideas (assign a day later)',
         1: 'Departure from Texas Triangle',
         2: 'Arrive Taipei (TPE) & Settle In',
         3: 'Taipei Highlights',
@@ -1831,14 +1891,14 @@
 
       function createDefaultState() {
         const days = {};
-        for (let i = 1; i <= 9; i++) {
+        for (let i = 0; i <= 9; i++) {
           days[i] = {
             theme: '',
             items: []
           };
         }
         return {
-          version: 1,
+          version: 2,
           updatedAt: new Date().toISOString(),
           trip: {
             departDate: '2027-10-16',
@@ -1865,10 +1925,12 @@
           },
           flights: [],
           itinerary: {
-            selectedDay: 1,
+            selectedDay: 0,
             viewMode: 'single',
+            scratchpad: '',
             days
           },
+          notesScratchpad: '',
           notes: []
         };
       }
@@ -1877,7 +1939,7 @@
       let activeTab = 'home';
       let flightAirportFilter = 'ALL';
       let flightSortMode = 'price'; // 'price' | 'date'
-      let activeNoteCategory = 'food';
+      let activeNoteCategory = 'general';
       let savingsLogOpen = false;
       let resetConfirmArmed = false;
       let toastTimer = null;
@@ -1981,16 +2043,21 @@
           itinerary: {
             ...def.itinerary,
             ...(parsed.itinerary || {}),
+            scratchpad: typeof parsed.itinerary?.scratchpad === 'string' ? parsed.itinerary.scratchpad : '',
             days: { ...def.itinerary.days }
           },
+          notesScratchpad: typeof parsed.notesScratchpad === 'string' ? parsed.notesScratchpad : '',
           notes: Array.isArray(parsed.notes) ? parsed.notes : []
         };
-        for (let i = 1; i <= 9; i++) {
+        for (let i = 0; i <= 9; i++) {
           const srcDay = parsed.itinerary?.days?.[i];
           merged.itinerary.days[i] = {
             theme: typeof srcDay?.theme === 'string' ? srcDay.theme : '',
             items: Array.isArray(srcDay?.items) ? srcDay.items : []
           };
+        }
+        if (typeof merged.itinerary.selectedDay !== 'number' || merged.itinerary.selectedDay < 0 || merged.itinerary.selectedDay > 9) {
+          merged.itinerary.selectedDay = 0;
         }
         return merged;
       }
@@ -2704,14 +2771,20 @@
       }
 
       function renderDayCardHtml(dayNum) {
+        const isUnscheduled = dayNum === 0;
         const dayData = state.itinerary.days[dayNum] || { theme: '', items: [] };
-        const iso = getDayDateIso(dayNum);
-        const dateLabel = formatWeekdayDate(iso, false);
+        const headingTitle = isUnscheduled
+          ? `Unscheduled Ideas <span style="font-weight:500; color:var(--text-secondary); font-size:14px;">· Any Day</span>`
+          : `Day ${dayNum} <span style="font-weight:500; color:var(--text-secondary); font-size:14px;">· ${formatWeekdayDate(getDayDateIso(dayNum), false)}</span>`;
         const doneCount = dayData.items.filter((i) => i.done).length;
         const totalCount = dayData.items.length;
 
         const itemsHtml = totalCount === 0
-          ? `<div style="font-size:13px; color:var(--text-secondary); padding:8px 0 4px;">No activities added yet for Day ${dayNum}.</div>`
+          ? `<div style="font-size:13px; color:var(--text-secondary); padding:8px 0 4px;">${
+              isUnscheduled
+                ? 'Drop events, spots, or day-trip ideas here before picking a day. Tap ✎ on any item later to assign it to Day 1–9.'
+                : `No activities added yet for Day ${dayNum}.`
+            }</div>`
           : dayData.items.map((item, idx) => `
               <div class="checklist-item">
                 <button class="check-circle ${item.done ? 'checked' : ''}" data-itin-toggle="${dayNum}:${item.id}" aria-label="Toggle done">
@@ -2726,42 +2799,57 @@
                 <div class="item-controls">
                   ${idx > 0 ? `<button class="mini-btn" data-itin-move="${dayNum}:${item.id}:-1" aria-label="Move up">↑</button>` : ''}
                   ${idx < totalCount - 1 ? `<button class="mini-btn" data-itin-move="${dayNum}:${item.id}:1" aria-label="Move down">↓</button>` : ''}
-                  <button class="mini-btn" data-itin-edit="${dayNum}:${item.id}" aria-label="Edit activity">✎</button>
+                  <button class="mini-btn" data-itin-edit="${dayNum}:${item.id}" aria-label="Edit or assign day">✎</button>
                   <button class="mini-btn" data-itin-del="${dayNum}:${item.id}" aria-label="Delete activity" style="color:var(--ios-red);">✕</button>
                 </div>
               </div>
             `).join('');
 
+        const scratchpadHtml = isUnscheduled ? `
+          <div style="margin-top:14px; padding-top:14px; border-top:0.5px solid var(--hairline);">
+            <label class="field-label" for="itinScratchpadInput">Freeform Trip Brainstorm</label>
+            <textarea
+              class="scratchpad-area"
+              id="itinScratchpadInput"
+              data-itin-scratchpad="true"
+              placeholder="Write rough pacing thoughts, neighborhood combos, or links before locking in days..."
+            >${escapeHtml(state.itinerary.scratchpad || '')}</textarea>
+          </div>
+        ` : '';
+
         return `
           <div class="card" data-day-card="${dayNum}">
             <div class="card-header" style="margin-bottom:6px;">
               <div>
-                <h2 class="card-title">Day ${dayNum} <span style="font-weight:500; color:var(--text-secondary); font-size:14px;">· ${dateLabel}</span></h2>
+                <h2 class="card-title">${headingTitle}</h2>
               </div>
               <span class="pill tabular">${doneCount}/${totalCount}</span>
             </div>
 
-            <input
-              class="day-theme-input"
-              type="text"
-              data-day-theme="${dayNum}"
-              value="${escapeHtml(dayData.theme || '')}"
-              placeholder="${escapeHtml(DEFAULT_DAY_HINTS[dayNum] || 'Add day theme...')}"
-            />
+            ${isUnscheduled ? '' : `
+              <input
+                class="day-theme-input"
+                type="text"
+                data-day-theme="${dayNum}"
+                value="${escapeHtml(dayData.theme || '')}"
+                placeholder="${escapeHtml(DEFAULT_DAY_HINTS[dayNum] || 'Add day theme...')}"
+              />
+            `}
 
             <form class="quick-add-row" data-day-add-form="${dayNum}">
-              <input class="input" type="text" data-day-add-input="${dayNum}" placeholder="Add activity or place..." />
+              <input class="input" type="text" data-day-add-input="${dayNum}" placeholder="${isUnscheduled ? 'Add an event or place (no day yet)...' : 'Add activity or place...'}" />
               <button type="submit" class="btn btn-primary" style="padding:0 15px;">+</button>
             </form>
 
             <div>${itemsHtml}</div>
+            ${scratchpadHtml}
           </div>
         `;
       }
 
       function renderItinerary() {
         const viewMode = state.itinerary.viewMode || 'single';
-        const selectedDay = state.itinerary.selectedDay || 1;
+        const selectedDay = typeof state.itinerary.selectedDay === 'number' ? state.itinerary.selectedDay : 0;
 
         document.querySelectorAll('#itinViewToggle .seg-btn').forEach((b) => {
           b.classList.toggle('active', b.dataset.view === viewMode);
@@ -2769,7 +2857,20 @@
 
         let totalAll = 0;
         let doneAll = 0;
-        let stripHtml = '';
+
+        const ideasData = state.itinerary.days[0] || { items: [] };
+        totalAll += ideasData.items.length;
+        doneAll += ideasData.items.filter((x) => x.done).length;
+        const ideasHasContent = ideasData.items.length > 0 || Boolean((state.itinerary.scratchpad || '').trim());
+
+        let stripHtml = `
+          <button class="day-pill ideas-pill ${selectedDay === 0 && viewMode === 'single' ? 'active' : ''} ${ideasHasContent ? 'has-items' : ''}" data-select-day="0">
+            <div class="day-pill-num">Ideas</div>
+            <div class="day-pill-date">Any Day</div>
+            <span class="day-pill-dot"></span>
+          </button>
+        `;
+
         for (let i = 1; i <= 9; i++) {
           const d = state.itinerary.days[i] || { items: [] };
           totalAll += d.items.length;
@@ -2794,7 +2895,7 @@
           container.innerHTML = renderDayCardHtml(selectedDay);
         } else {
           let allHtml = '';
-          for (let i = 1; i <= 9; i++) {
+          for (let i = 0; i <= 9; i++) {
             allHtml += renderDayCardHtml(i);
           }
           container.innerHTML = allHtml;
@@ -2818,6 +2919,18 @@
       });
 
       const itinContent = document.getElementById('itineraryContent');
+
+      itinContent.addEventListener('input', (e) => {
+        if (e.target.matches('[data-itin-scratchpad]')) {
+          state.itinerary.scratchpad = e.target.value;
+          saveState();
+          const ideasPill = document.querySelector('#dayStrip [data-select-day="0"]');
+          if (ideasPill) {
+            const hasContent = (state.itinerary.days[0]?.items?.length || 0) > 0 || Boolean(e.target.value.trim());
+            ideasPill.classList.toggle('has-items', hasContent);
+          }
+        }
+      });
 
       itinContent.addEventListener('change', (e) => {
         const themeInput = e.target.closest('[data-day-theme]');
@@ -2884,7 +2997,7 @@
           const dayNum = parseInt(dayStr, 10);
           const item = state.itinerary.days[dayNum]?.items.find((x) => x.id === itemId);
           if (!item) return;
-          document.getElementById('itinModalTitle').textContent = `Edit Day ${dayNum} Activity`;
+          document.getElementById('itinModalTitle').textContent = dayNum === 0 ? 'Edit Unscheduled Idea' : `Edit Day ${dayNum} Activity`;
           document.getElementById('editItinDay').value = String(dayNum);
           document.getElementById('editItinItemId').value = item.id;
           document.getElementById('itinItemTitleInput').value = item.title;
@@ -2931,22 +3044,48 @@
         saveState();
         renderItinerary();
         closeSheet('itinItemSheet');
-        showToast(origDay === destDay ? 'Activity saved' : `Moved to Day ${destDay}`);
+        showToast(origDay === destDay ? 'Activity saved' : (destDay === 0 ? 'Moved to Unscheduled Ideas' : `Moved to Day ${destDay}`));
       });
 
       // ==================== TAB 4: NOTES ====================
       const CATEGORY_META = {
-        food: { label: 'Food', placeholder: 'Quick add food spot or dish...', emptyIcon: '🥟' },
-        transit: { label: 'Transit (MRT / EasyCard)', placeholder: 'Quick add MRT, EasyCard, or train note...', emptyIcon: '🚇' },
-        packing: { label: 'Packing & Reminders', placeholder: 'Quick add packing item or reminder...', emptyIcon: '🎒' }
+        general: { label: 'General', placeholder: 'Quick add a loose note or reminder...', emptyIcon: '📝', hasStarters: false },
+        food: { label: 'Food', placeholder: 'Quick add food spot or dish...', emptyIcon: '🥟', hasStarters: true },
+        transit: { label: 'Transit (MRT / EasyCard)', placeholder: 'Quick add MRT, EasyCard, or train note...', emptyIcon: '🚇', hasStarters: true },
+        packing: { label: 'Packing & Reminders', placeholder: 'Quick add packing item or reminder...', emptyIcon: '🎒', hasStarters: true }
       };
 
+      const notesScratchpadInput = document.getElementById('notesScratchpadInput');
+      const notesScratchpadCard = document.getElementById('notesScratchpadCard');
+      const notesScratchpadStatus = document.getElementById('notesScratchpadStatus');
+
+      notesScratchpadInput.addEventListener('input', () => {
+        state.notesScratchpad = notesScratchpadInput.value;
+        saveState();
+        notesScratchpadStatus.textContent = 'Saved just now';
+      });
+
+      document.getElementById('clearNotesScratchpadBtn').addEventListener('click', () => {
+        if (!notesScratchpadInput.value) return;
+        notesScratchpadInput.value = '';
+        state.notesScratchpad = '';
+        saveState();
+        notesScratchpadStatus.textContent = 'Cleared';
+        showToast('Scratchpad cleared');
+      });
+
       function renderNotes() {
-        const meta = CATEGORY_META[activeNoteCategory];
+        const meta = CATEGORY_META[activeNoteCategory] || CATEGORY_META.general;
         document.querySelectorAll('#notesCategoryTabs .seg-btn').forEach((b) => {
           b.classList.toggle('active', b.dataset.cat === activeNoteCategory);
         });
         document.getElementById('quickNoteInput').placeholder = meta.placeholder;
+
+        const isGeneral = activeNoteCategory === 'general';
+        notesScratchpadCard.style.display = isGeneral ? 'block' : 'none';
+        if (isGeneral && notesScratchpadInput.value !== (state.notesScratchpad || '')) {
+          notesScratchpadInput.value = state.notesScratchpad || '';
+        }
 
         const filtered = state.notes
           .filter((n) => n.category === activeNoteCategory)
@@ -2962,8 +3101,12 @@
             <div class="card empty-state">
               <div class="empty-icon">${meta.emptyIcon}</div>
               <div class="empty-title">No ${escapeHtml(meta.label)} notes yet</div>
-              <p class="empty-text">Capture ideas fast above, or load a few starter Taiwan tips for this category.</p>
-              <button class="btn btn-secondary btn-sm" id="loadStarterNotesBtn">Add Starter ${escapeHtml(activeNoteCategory.charAt(0).toUpperCase() + activeNoteCategory.slice(1))} Tips</button>
+              <p class="empty-text">${
+                meta.hasStarters
+                  ? 'Capture ideas fast above, or load a few starter Taiwan tips for this category.'
+                  : 'Use the freeform scratchpad above for rough thoughts, or add individual notes & reminders.'
+              }</p>
+              ${meta.hasStarters ? `<button class="btn btn-secondary btn-sm" id="loadStarterNotesBtn">Add Starter ${escapeHtml(activeNoteCategory.charAt(0).toUpperCase() + activeNoteCategory.slice(1))} Tips</button>` : ''}
             </div>
           `;
           return;
