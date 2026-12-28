@@ -20,14 +20,3 @@ Personal Progressive Web App for planning a week-long, weekend-to-weekend trip t
 ├── manifest.json   # PWA manifest for standalone Home Screen launch
 ├── sw.js           # Network-first service worker for offline caching
 └── README.md
-```
-
-## Setup
-
-1. Enable **GitHub Pages** in repository **Settings > Pages** (Deploy from branch: `main`, folder: `/ (root)`).
-2. Open the published URL in Safari on iPhone.
-3. Tap **Share > Add to Home Screen**.
-
----
-
-*Photo: Taipei 101 via Wikimedia Commons.*
