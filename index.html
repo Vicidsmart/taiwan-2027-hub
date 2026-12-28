@@ -1,0 +1,3284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Taiwan 2027 Hub</title>
+
+  <!-- iOS & PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Taiwan 2027" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEUt1L8UuKYLLzsLLjoLLTkLLDgLKzcLKjYLKTULKDQLJzMLJjILJTELIy8KIi4KICwKHioKHSkKGycKGiYKGSUKGCQKFyMKFiIKFSEKFCAKEx8KEh4KER0KEBwKDxoIDBSbF4xVAAADUklEQVR42u3b15IaMRCF4dNODNE52/L7v6Vd2MtiVjPTUYOg/xu4669UFDQUws8OQ6ITfWvoHx2W6ETfHPp7hyU60TeH/tZhiU70FPprhyU60TeH/tJhEWg6Vkr5++Tq0fTYCe0vRwj4KdoVjhhxFe3mxmePiJhoIo9xCCKPoj3YCCJPoO1sBJEn0VY2PlkiUqKJLGMRZZ5D00JoMqFpCfS4Bsf+oI+PAWw4m3HqAT0F16I/6poGX6JH4brhcDMD0+g6uyF6nlxDV9nN0AxyHV1jN0JzyGPoCluB/iCORR5HP2WLBYgyT6DNakSZp9BWNaLMk2ij2oQGtOhLthD9XhTfPIe+UIsUiDLPog1qRJnn0Xq1Gg07Gmr0O34UiiY+RIuGBxrxaNa6MZqnWoeGFxrBaOaSJDPrjhqOB61BIxRNDdAUiJ5+y5CZVUcNV7MGrVD3iX7LqxGah4GreUzN/1xMtGCLFqMhRr9hJVqjpeZzNEsDoTkaTRFohLQguhTFmpdozctDaw5BU0M0+aMRg8aCaGjNd4F+zagpmuFJtG6fTvQVow+MZD87KsznaIYn0S67aVN0mS3RArRFzdzyvNCHhuhDoq8JvefU8DsihyNFUwSaQtD7Zuh9azQavTrkaPJHkxi9Y9UMzdIw0TvuP4AUaLHZF402B33b6B1FLdVyswpNus20ftwUid41QO8i0eT3JYBi0btwNFuCLbuZo1ah/ztotkSAtqrdzGo0eaCpAXobit42QJMdTWr0RpJFPWOWMGTozdwlEQFab5aiJ9UitMFsQ1cuETHNl/9Uj0VPqtlom3mDtTT+rQD2jQApQY6uqgszF7MGva7cKBKgyWxWodeVu1tcMzmY1xg0VS+nMqrcktOM16EHN/TQED04oYemaJXayaxHDw5o7Wis9BnR+sEWtFTtZbahVwb0ajH0OVuEtg21oh/ZArR1JF7ZY6ofyPaBHuh/bB7aY5wP+nTac/kMs6OLODv6pTU52jwS7c129V2iS1lA3Sf6hS0d2jgUS5it6jtEl7KIuk/0c0t6tGksljHb1HeHLmUhdZ/oZ+qKMf3kRF8/upTF1PeFLmU5dZ/oXx2W6EQnOtGJTnSiE53oRCc60YlOdKITnegr6jdnDi6pqPR4vgAAAABJRU5ErkJggg==" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEUt1L8UuKYLLzsLLjoLLTkLLDgLKzcLKjYLKTULKDQLJzMLJjILJTELIy8KIi4KICwKHioKHSkKGycKGiYKGSUKGCQKFyMKFiIKFSEKFCAKEx8KEh4KER0KEBwKDxoIDBSbF4xVAAADUklEQVR42u3b15IaMRCF4dNODNE52/L7v6Vd2MtiVjPTUYOg/xu4669UFDQUws8OQ6ITfWvoHx2W6ETfHPp7hyU60TeH/tZhiU70FPprhyU60TeH/tJhEWg6Vkr5++Tq0fTYCe0vRwj4KdoVjhhxFe3mxmePiJhoIo9xCCKPoj3YCCJPoO1sBJEn0VY2PlkiUqKJLGMRZZ5D00JoMqFpCfS4Bsf+oI+PAWw4m3HqAT0F16I/6poGX6JH4brhcDMD0+g6uyF6nlxDV9nN0AxyHV1jN0JzyGPoCluB/iCORR5HP2WLBYgyT6DNakSZp9BWNaLMk2ij2oQGtOhLthD9XhTfPIe+UIsUiDLPog1qRJnn0Xq1Gg07Gmr0O34UiiY+RIuGBxrxaNa6MZqnWoeGFxrBaOaSJDPrjhqOB61BIxRNDdAUiJ5+y5CZVUcNV7MGrVD3iX7LqxGah4GreUzN/1xMtGCLFqMhRr9hJVqjpeZzNEsDoTkaTRFohLQguhTFmpdozctDaw5BU0M0+aMRg8aCaGjNd4F+zagpmuFJtG6fTvQVow+MZD87KsznaIYn0S67aVN0mS3RArRFzdzyvNCHhuhDoq8JvefU8DsihyNFUwSaQtD7Zuh9azQavTrkaPJHkxi9Y9UMzdIw0TvuP4AUaLHZF402B33b6B1FLdVyswpNus20ftwUid41QO8i0eT3JYBi0btwNFuCLbuZo1ah/ztotkSAtqrdzGo0eaCpAXobit42QJMdTWr0RpJFPWOWMGTozdwlEQFab5aiJ9UitMFsQ1cuETHNl/9Uj0VPqtlom3mDtTT+rQD2jQApQY6uqgszF7MGva7cKBKgyWxWodeVu1tcMzmY1xg0VS+nMqrcktOM16EHN/TQED04oYemaJXayaxHDw5o7Wis9BnR+sEWtFTtZbahVwb0ajH0OVuEtg21oh/ZArR1JF7ZY6ofyPaBHuh/bB7aY5wP+nTac/kMs6OLODv6pTU52jwS7c129V2iS1lA3Sf6hS0d2jgUS5it6jtEl7KIuk/0c0t6tGksljHb1HeHLmUhdZ/oZ+qKMf3kRF8/upTF1PeFLmU5dZ/oXx2W6EQnOtGJTnSiE53oRCc60YlOdKITnegr6jdnDi6pqPR4vgAAAABJRU5ErkJggg==" />
+
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-elevated: #1c1c1e;
+      --bg-secondary: #2c2c2e;
+      --bg-tertiary: #3a3a3c;
+      --hairline: rgba(255, 255, 255, 0.09);
+      --hairline-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(235, 235, 245, 0.65);
+      --text-tertiary: rgba(235, 235, 245, 0.38);
+
+      --accent: #2dd4bf;
+      --accent-strong: #14b8a6;
+      --accent-soft: rgba(45, 212, 191, 0.15);
+      --ios-blue: #0a84ff;
+      --ios-green: #30d158;
+      --ios-green-soft: rgba(48, 209, 88, 0.16);
+      --ios-amber: #ff9f0a;
+      --ios-amber-soft: rgba(255, 159, 10, 0.16);
+      --ios-red: #ff453a;
+      --ios-red-soft: rgba(255, 69, 58, 0.16);
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+      min-height: 100%;
+    }
+
+    body {
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 16px;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Frosted Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: calc(var(--safe-top) + 12px) 16px 12px;
+      background: rgba(12, 12, 14, 0.78);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 0.5px solid var(--hairline);
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .header-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .offline-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--ios-amber-soft);
+      color: var(--ios-amber);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .offline-pill.visible {
+      display: inline-flex;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      background: var(--bg-tertiary);
+      transform: scale(0.94);
+    }
+
+    /* Main Scroll Container */
+    .app-main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px calc(92px + var(--safe-bottom));
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 0.5px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-hero {
+      background: linear-gradient(155deg, #122327 0%, #16181d 55%, #1c1c1e 100%);
+      border: 0.5px solid rgba(45, 212, 191, 0.24);
+    }
+
+    .card-highlight {
+      background: linear-gradient(155deg, rgba(48, 209, 88, 0.14) 0%, #1c1c1e 70%);
+      border: 0.5px solid rgba(48, 209, 88, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 2px 0 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-green {
+      background: var(--ios-green-soft);
+      color: var(--ios-green);
+    }
+
+    .pill-amber {
+      background: var(--ios-amber-soft);
+      color: var(--ios-amber);
+    }
+
+    .text-btn {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 8px;
+      margin: -6px -8px;
+      border-radius: 8px;
+    }
+
+    .text-btn:active {
+      background: var(--accent-soft);
+    }
+
+    .text-btn-danger {
+      color: var(--ios-red);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+      opacity: 0.88;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #031918;
+    }
+
+    .btn-blue {
+      background: var(--ios-blue);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      background: var(--ios-red-soft);
+      color: var(--ios-red);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-row > .btn-grow {
+      flex: 1 1 0;
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      color: var(--text-primary);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+      background: #242426;
+    }
+
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    input[type="date"] {
+      color-scheme: dark;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Countdown Grid */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .countdown-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 0.5px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .countdown-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .countdown-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .trip-date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--hairline);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .date-editor-drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 0.5px solid var(--hairline);
+    }
+
+    .date-editor-drawer.open {
+      display: block;
+    }
+
+    /* Savings Card */
+    .savings-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .savings-amount {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .savings-goal-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-strong), var(--accent), var(--ios-green));
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stats-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-tile {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .stat-tile-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .stat-tile-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .savings-log-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 2px 2px;
+      margin-top: 10px;
+      border-top: 0.5px solid var(--hairline);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .savings-log-list {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .savings-log-list.open {
+      display: block;
+    }
+
+    .transfer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 0.5px solid var(--hairline);
+    }
+
+    .transfer-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .transfer-meta {
+      min-width: 0;
+    }
+
+    .transfer-note {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .transfer-date {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .transfer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .transfer-amt {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ios-green);
+    }
+
+    .transfer-amt.neg {
+      color: var(--ios-red);
+    }
+
+    /* Currency Converter */
+    .converter-box {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 10px;
+    }
+
+    .currency-input-wrap {
+      position: relative;
+    }
+
+    .currency-prefix {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .currency-input {
+      padding-left: 44px;
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .currency-input.usd {
+      padding-left: 28px;
+    }
+
+    .swap-btn {
+      width: 40px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .swap-btn:active {
+      background: var(--bg-tertiary);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(45, 212, 191, 0.4);
+    }
+
+    .chip:active {
+      transform: scale(0.96);
+    }
+
+    .rate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--hairline);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .rate-input {
+      width: 82px;
+      padding: 6px 8px;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+
+    /* Flights */
+    .airport-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .airport-btn {
+      padding: 10px 4px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      text-align: center;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .airport-btn .code {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .airport-btn .city {
+      display: block;
+      font-size: 10px;
+      margin-top: 2px;
+      color: var(--text-secondary);
+    }
+
+    .airport-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .airport-btn.active .code,
+    .airport-btn.active .city {
+      color: var(--accent);
+    }
+
+    .flight-item {
+      background: var(--bg-elevated);
+      border: 0.5px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .flight-item.lowest {
+      border-color: rgba(48, 209, 88, 0.45);
+    }
+
+    .flight-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .flight-price {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .flight-item.lowest .flight-price {
+      color: var(--ios-green);
+    }
+
+    .flight-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .flight-notes {
+      margin-top: 8px;
+      font-size: 14px;
+      color: rgba(235, 235, 245, 0.84);
+      white-space: pre-wrap;
+    }
+
+    .flight-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--hairline);
+    }
+
+    /* Segmented Control (iOS) */
+    .segmented {
+      display: flex;
+      background: var(--bg-secondary);
+      padding: 3px;
+      border-radius: 11px;
+      margin-bottom: 14px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: #48484a;
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Itinerary Day Selector */
+    .day-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .day-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 68px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 0.5px solid var(--hairline);
+      text-align: center;
+      position: relative;
+    }
+
+    .day-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .day-pill-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .day-pill.active .day-pill-num {
+      color: var(--accent);
+    }
+
+    .day-pill-date {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .day-pill-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 4px;
+      opacity: 0;
+    }
+
+    .day-pill.has-items .day-pill-dot {
+      opacity: 1;
+    }
+
+    .day-theme-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed var(--hairline-strong);
+      padding: 6px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .day-theme-input:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .quick-add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 0;
+      border-bottom: 0.5px solid var(--hairline);
+    }
+
+    .checklist-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--text-tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .check-circle.checked {
+      background: var(--ios-green);
+      border-color: var(--ios-green);
+      color: #000000;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .item-title.done {
+      text-decoration: line-through;
+      color: var(--text-tertiary);
+    }
+
+    .item-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .item-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-secondary);
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .item-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-btn:active {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .mini-btn.pinned {
+      color: var(--ios-amber);
+    }
+
+    /* Empty States */
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-secondary);
+    }
+
+    .empty-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+      opacity: 0.85;
+    }
+
+    .empty-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .empty-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 auto 12px;
+      max-width: 300px;
+    }
+
+    /* Bottom Tab Bar (iOS Frosted Glass) */
+    .tab-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(22, 22, 24, 0.84);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      backdrop-filter: saturate(180%) blur(22px);
+      border-top: 0.5px solid var(--hairline);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    .tab-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 58px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .tab-btn svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.9;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+    }
+
+    /* Bottom Sheet Modals */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.65);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #1c1c1e;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border-top: 0.5px solid var(--hairline-strong);
+      padding: 10px 18px calc(22px + var(--safe-bottom));
+      animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(36px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .divider {
+      height: 0.5px;
+      background: var(--hairline);
+      margin: 16px 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(16px);
+      z-index: 100;
+      background: rgba(44, 44, 46, 0.96);
+      border: 0.5px solid var(--hairline-strong);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .meta-kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 0.5px solid var(--hairline);
+      font-size: 14px;
+    }
+
+    .meta-kv:last-child {
+      border-bottom: none;
+    }
+
+    .meta-kv span:first-child {
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 380px) {
+      .countdown-val { font-size: 22px; }
+      .savings-amount { font-size: 27px; }
+      .airport-btn .code { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-title-wrap">
+        <span class="header-eyebrow">Taiwan 2027 Hub</span>
+        <h1 class="header-title" id="headerTitle">Home</h1>
+      </div>
+      <div class="header-actions">
+        <span class="offline-pill" id="offlinePill">● Offline</span>
+        <button class="icon-btn" id="openSettingsBtn" aria-label="Settings & Backup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== TAB 1: HOME ==================== -->
+    <section class="tab-panel active" id="tab-home">
+      <!-- Countdown Card -->
+      <div class="card card-hero">
+        <div class="card-header">
+          <div>
+            <span class="pill pill-accent" id="tripDurationBadge">9 Days · Sat–Sun</span>
+          </div>
+          <button class="text-btn" id="toggleTripDatesBtn">Edit Dates</button>
+        </div>
+
+        <div id="countdownBannerText" style="font-size:13px; color:var(--text-secondary);">Countdown to Taipei Departure</div>
+        <div class="countdown-grid tabular" id="countdownGrid">
+          <div class="countdown-box">
+            <div class="countdown-val" id="cdDays">---</div>
+            <div class="countdown-lbl">Days</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-val" id="cdHours">--</div>
+            <div class="countdown-lbl">Hours</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-val" id="cdMins">--</div>
+            <div class="countdown-lbl">Mins</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-val" id="cdSecs">--</div>
+            <div class="countdown-lbl">Secs</div>
+          </div>
+        </div>
+
+        <div class="trip-date-bar">
+          <span id="tripDatesSummary">Sat, Oct 16, 2027 → Sun, Oct 24, 2027</span>
+          <span style="color:var(--accent); font-weight:600;">TX → TPE</span>
+        </div>
+
+        <div class="date-editor-drawer" id="tripDatesDrawer">
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="homeDepartDate">Departure</label>
+              <input class="input" type="date" id="homeDepartDate" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="homeReturnDate">Return</label>
+              <input class="input" type="date" id="homeReturnDate" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trip Savings Tracker Card -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Trip Savings Tracker</h2>
+            <p class="card-subtitle" id="savingsScheduleSubtitle">Biweekly schedule starting Jan 7, 2027</p>
+          </div>
+          <button class="text-btn" id="openSavingsSettingsBtn">Edit Goal</button>
+        </div>
+
+        <div class="savings-hero">
+          <div>
+            <div class="savings-amount tabular" id="savingsCurrentDisplay">$0.00</div>
+            <div class="savings-goal-label tabular" id="savingsGoalDisplay">of $2,300.00 goal</div>
+          </div>
+          <span class="pill pill-accent tabular" id="savingsPctBadge">0.0%</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="savingsProgressBar"></div>
+        </div>
+
+        <div class="stats-3 tabular">
+          <div class="stat-tile">
+            <div class="stat-tile-lbl">Remaining</div>
+            <div class="stat-tile-val" id="savingsRemainingVal">$2,300.00</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-lbl">Target Date</div>
+            <div class="stat-tile-val" id="savingsTargetDateVal">Mar 4, 2027</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-lbl">Projected</div>
+            <div class="stat-tile-val" id="savingsProjectedVal">Mar 4, 2027</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary btn-grow" id="quickAddTransferBtn">+ Add $545 Transfer</button>
+          <button class="btn btn-secondary" id="openCustomTransferBtn">+ Custom</button>
+        </div>
+
+        <button class="savings-log-toggle" id="toggleSavingsLogBtn">
+          <span id="savingsLogCountLabel">Transfer History (0)</span>
+          <span id="savingsLogChevron">Show ▾</span>
+        </button>
+        <div class="savings-log-list" id="savingsLogList"></div>
+      </div>
+
+      <!-- Offline Currency Converter Card -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">TWD ↔ USD Converter</h2>
+            <p class="card-subtitle">Works 100% offline</p>
+          </div>
+          <span class="pill">NT$ / USD</span>
+        </div>
+
+        <div class="converter-box">
+          <div>
+            <label class="field-label" for="twdInput">Taiwan Dollar</label>
+            <div class="currency-input-wrap">
+              <span class="currency-prefix">NT$</span>
+              <input class="input currency-input tabular" type="number" inputmode="decimal" id="twdInput" placeholder="0" step="any" />
+            </div>
+          </div>
+          <button class="swap-btn" id="clearCurrencyBtn" title="Clear amounts" aria-label="Clear converter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </button>
+          <div>
+            <label class="field-label" for="usdInput">US Dollar</label>
+            <div class="currency-input-wrap">
+              <span class="currency-prefix">$</span>
+              <input class="input currency-input usd tabular" type="number" inputmode="decimal" id="usdInput" placeholder="0.00" step="any" />
+            </div>
+          </div>
+        </div>
+
+        <div class="chip-row" id="twdQuickChips">
+          <button class="chip" data-twd="100">NT$100</button>
+          <button class="chip" data-twd="250">NT$250</button>
+          <button class="chip" data-twd="500">NT$500</button>
+          <button class="chip" data-twd="1000">NT$1,000</button>
+          <button class="chip" data-twd="2500">NT$2,500</button>
+        </div>
+
+        <div class="rate-bar">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span>Rate: 1 USD =</span>
+            <input class="input rate-input tabular" type="number" inputmode="decimal" id="exchangeRateInput" step="0.01" min="0.01" />
+            <span>TWD</span>
+          </div>
+          <button class="text-btn" id="resetRateBtn" style="font-size:12px;">Reset (33.05)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FLIGHTS ==================== -->
+    <section class="tab-panel" id="tab-flights">
+      <!-- Google Flights Quick-Launch -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Google Flights Quick-Launch</h2>
+            <p class="card-subtitle">Texas Triangle → Taiwan</p>
+          </div>
+          <button class="text-btn" id="syncFlightDatesBtn" style="display:none;">Sync Trip Dates</button>
+        </div>
+
+        <label class="field-label">Departure Airport</label>
+        <div class="airport-grid" id="airportSelector">
+          <button class="airport-btn" data-origin="AUS"><span class="code">AUS</span><span class="city">Austin</span></button>
+          <button class="airport-btn" data-origin="IAH"><span class="code">IAH</span><span class="city">Houston</span></button>
+          <button class="airport-btn" data-origin="DFW"><span class="code">DFW</span><span class="city">Dallas</span></button>
+          <button class="airport-btn" data-origin="SAT"><span class="code">SAT</span><span class="city">San Ant.</span></button>
+          <button class="airport-btn" data-origin="AUS,IAH,DFW,SAT"><span class="code">ALL 4</span><span class="city">TX Tri.</span></button>
+        </div>
+
+        <div class="field">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <label class="field-label" for="flightDestInput" style="margin:0;">Destination</label>
+            <div style="display:flex; gap:6px;">
+              <button class="chip" data-dest="TPE" style="padding:3px 8px; font-size:11px;">TPE</button>
+              <button class="chip" data-dest="TSA" style="padding:3px 8px; font-size:11px;">TSA</button>
+              <button class="chip" data-dest="KHH" style="padding:3px 8px; font-size:11px;">KHH</button>
+            </div>
+          </div>
+          <input class="input" type="text" id="flightDestInput" maxlength="12" placeholder="TPE" style="text-transform:uppercase; font-weight:700;" />
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="flightOutboundDate">Outbound</label>
+            <input class="input" type="date" id="flightOutboundDate" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="flightReturnDate">Return</label>
+            <input class="input" type="date" id="flightReturnDate" />
+          </div>
+        </div>
+
+        <a class="btn btn-primary btn-block" id="googleFlightsLaunchLink" href="#" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+          </svg>
+          Search on Google Flights
+        </a>
+
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <a class="btn btn-secondary btn-sm btn-grow" id="kayakLaunchLink" href="#" target="_blank" rel="noopener noreferrer">Kayak ↗</a>
+          <a class="btn btn-secondary btn-sm btn-grow" id="skyscannerLaunchLink" href="#" target="_blank" rel="noopener noreferrer">Skyscanner ↗</a>
+          <a class="btn btn-secondary btn-sm btn-grow" id="exploreLaunchLink" href="#" target="_blank" rel="noopener noreferrer">Explore ↗</a>
+        </div>
+      </div>
+
+      <!-- Lowest Logged Price Highlight -->
+      <div class="card card-highlight" id="lowestFlightCard" style="display:none;"></div>
+
+      <!-- Price & Link Log -->
+      <div class="card" style="padding-bottom:12px;">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <h2 class="card-title">Price &amp; Link Log</h2>
+            <p class="card-subtitle" id="flightLogCountText">0 fares logged</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="openAddFlightBtn">+ Log Price</button>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div class="chip-row" id="flightAirportFilter" style="margin:0;">
+            <button class="chip active" data-filter="ALL">All</button>
+            <button class="chip" data-filter="AUS">AUS</button>
+            <button class="chip" data-filter="IAH">IAH</button>
+            <button class="chip" data-filter="DFW">DFW</button>
+            <button class="chip" data-filter="SAT">SAT</button>
+          </div>
+          <button class="text-btn" id="toggleFlightSortBtn" style="font-size:13px;">Sort: Lowest ↑</button>
+        </div>
+      </div>
+
+      <div id="flightLogList"></div>
+    </section>
+
+    <!-- ==================== TAB 3: ITINERARY ==================== -->
+    <section class="tab-panel" id="tab-itinerary">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <div class="segmented" style="margin:0; flex:1;" id="itinViewToggle">
+          <button class="seg-btn active" data-view="single">Single Day</button>
+          <button class="seg-btn" data-view="all">All 9 Days</button>
+        </div>
+        <span class="pill pill-accent tabular" id="itinOverallProgress">0/0 done</span>
+      </div>
+
+      <div class="day-strip" id="dayStrip"></div>
+      <div id="itineraryContent"></div>
+    </section>
+
+    <!-- ==================== TAB 4: NOTES ==================== -->
+    <section class="tab-panel" id="tab-notes">
+      <div class="segmented" id="notesCategoryTabs">
+        <button class="seg-btn active" data-cat="food">Food</button>
+        <button class="seg-btn" data-cat="transit">Transit</button>
+        <button class="seg-btn" data-cat="packing">Packing</button>
+      </div>
+
+      <div class="card">
+        <div class="quick-add-row" style="margin-bottom:8px;">
+          <input class="input" type="text" id="quickNoteInput" placeholder="Quick add to Food..." />
+          <button class="btn btn-primary" id="quickNoteAddBtn" style="padding:0 16px;">Add</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <label style="display:inline-flex; align-items:center; gap:7px; font-size:13px; color:var(--text-secondary); cursor:pointer;">
+            <input type="checkbox" id="quickNoteCheckable" checked style="accent-color:var(--accent); width:16px; height:16px;" />
+            Checklist item
+          </label>
+          <button class="text-btn" id="openDetailedNoteBtn" style="font-size:13px;">+ Detailed Note</button>
+        </div>
+      </div>
+
+      <div id="notesListContainer"></div>
+    </section>
+  </main>
+
+  <!-- Apple-Style Frosted Bottom Tab Bar -->
+  <nav class="tab-bar" aria-label="Main navigation">
+    <div class="tab-bar-inner">
+      <button class="tab-btn active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="tab-btn" data-tab="flights">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+        </svg>
+        <span>Flights</span>
+      </button>
+      <button class="tab-btn" data-tab="itinerary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <path d="m9 15 2 2 4-4"></path>
+        </svg>
+        <span>Itinerary</span>
+      </button>
+      <button class="tab-btn" data-tab="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="8" y1="13" x2="16" y2="13"></line>
+          <line x1="8" y1="17" x2="13" y2="17"></line>
+        </svg>
+        <span>Notes</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODALS / SHEETS ==================== -->
+
+  <!-- Savings Custom Transfer Modal -->
+  <div class="sheet-backdrop" id="customTransferSheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="transferModalTitle">Add Custom Transfer</h3>
+        <button class="text-btn" data-close-sheet="customTransferSheet">Cancel</button>
+      </div>
+      <form id="customTransferForm">
+        <input type="hidden" id="editTransferId" />
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="transferAmountInput">Amount (USD)</label>
+            <input class="input tabular" type="number" inputmode="decimal" step="0.01" id="transferAmountInput" placeholder="545.00" required />
+          </div>
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="transferDateInput">Date</label>
+            <input class="input" type="date" id="transferDateInput" required />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="transferNoteInput">Label / Note</label>
+          <input class="input" type="text" id="transferNoteInput" placeholder="e.g. Payday transfer or adjustment (-50)" />
+        </div>
+        <p style="font-size:12px; color:var(--text-secondary); margin:0 0 14px;">Tip: Use a negative number (like -100) if you need to subtract an amount.</p>
+        <button type="submit" class="btn btn-primary btn-block">Save Transfer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Savings Goal & Schedule Settings Modal -->
+  <div class="sheet-backdrop" id="savingsSettingsSheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Savings Goal &amp; Schedule</h3>
+        <button class="text-btn" data-close-sheet="savingsSettingsSheet">Cancel</button>
+      </div>
+      <form id="savingsSettingsForm">
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="goalAmountInput">Goal Amount ($)</label>
+            <input class="input tabular" type="number" inputmode="decimal" step="1" min="1" id="goalAmountInput" required />
+          </div>
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="defaultTransferInput">Quick-Add Transfer ($)</label>
+            <input class="input tabular" type="number" inputmode="decimal" step="0.01" min="1" id="defaultTransferInput" required />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="scheduleStartInput">Schedule Start</label>
+            <input class="input" type="date" id="scheduleStartInput" required />
+          </div>
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="targetFundedDateInput">Target Funded Date</label>
+            <input class="input" type="date" id="targetFundedDateInput" required />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="cadenceSelect">Transfer Frequency</label>
+          <select class="select" id="cadenceSelect">
+            <option value="14">Biweekly (Every 14 days)</option>
+            <option value="7">Weekly (Every 7 days)</option>
+            <option value="30">Monthly (Every 30 days)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:6px;">Save Goal Settings</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Flight Price Modal -->
+  <div class="sheet-backdrop" id="flightModalSheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="flightModalTitle">Log Flight Price</h3>
+        <button class="text-btn" data-close-sheet="flightModalSheet">Cancel</button>
+      </div>
+      <form id="flightForm">
+        <input type="hidden" id="editFlightId" />
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="flightPriceInput">Price (USD)</label>
+            <input class="input tabular" type="number" inputmode="decimal" step="1" min="1" id="flightPriceInput" placeholder="950" required />
+          </div>
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="flightDateCheckedInput">Date Checked</label>
+            <input class="input" type="date" id="flightDateCheckedInput" required />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="flightAirportInput">Airport</label>
+            <select class="select" id="flightAirportInput">
+              <option value="AUS">AUS (Austin)</option>
+              <option value="IAH">IAH (Houston)</option>
+              <option value="DFW">DFW (Dallas)</option>
+              <option value="SAT">SAT (San Antonio)</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="flightAirlineInput">Airline</label>
+            <input class="input" type="text" id="flightAirlineInput" placeholder="EVA Air" required />
+          </div>
+        </div>
+        <div class="chip-row" id="airlineQuickChips" style="margin-bottom:12px;">
+          <button type="button" class="chip" data-airline="EVA Air">EVA Air</button>
+          <button type="button" class="chip" data-airline="STARLUX">STARLUX</button>
+          <button type="button" class="chip" data-airline="China Airlines">China Airlines</button>
+          <button type="button" class="chip" data-airline="United">United</button>
+          <button type="button" class="chip" data-airline="American">American</button>
+        </div>
+        <div class="field">
+          <label class="field-label" for="flightUrlInput">Google Flights URL (Optional)</label>
+          <input class="input" type="url" id="flightUrlInput" placeholder="https://www.google.com/travel/flights/..." />
+        </div>
+        <div class="field">
+          <label class="field-label" for="flightNotesInput">Notes</label>
+          <textarea class="textarea" id="flightNotesInput" placeholder="e.g. Nonstop from IAH, 15h 40m, carry-on included, Oct 16-24"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Flight Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Itinerary Item Modal -->
+  <div class="sheet-backdrop" id="itinItemSheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="itinModalTitle">Edit Activity</h3>
+        <button class="text-btn" data-close-sheet="itinItemSheet">Cancel</button>
+      </div>
+      <form id="itinItemForm">
+        <input type="hidden" id="editItinDay" />
+        <input type="hidden" id="editItinItemId" />
+        <div class="field">
+          <label class="field-label" for="itinItemTitleInput">Activity / Place</label>
+          <input class="input" type="text" id="itinItemTitleInput" placeholder="e.g. Raohe Night Market" required />
+        </div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="itinItemTimeInput">Time Block</label>
+            <select class="select" id="itinItemTimeInput">
+              <option value="">Anytime</option>
+              <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
+              <option value="Evening">Evening</option>
+              <option value="Food">Food</option>
+              <option value="Transit">Transit</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label class="field-label" for="itinItemMoveDay">Move to Day</label>
+            <select class="select" id="itinItemMoveDay">
+              <option value="1">Day 1</option>
+              <option value="2">Day 2</option>
+              <option value="3">Day 3</option>
+              <option value="4">Day 4</option>
+              <option value="5">Day 5</option>
+              <option value="6">Day 6</option>
+              <option value="7">Day 7</option>
+              <option value="8">Day 8</option>
+              <option value="9">Day 9</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="itinItemNoteInput">Details / Address / Notes</label>
+          <textarea class="textarea" id="itinItemNoteInput" placeholder="Optional details, MRT exit, reservation info..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Activity</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Detailed Note Modal -->
+  <div class="sheet-backdrop" id="noteModalSheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="noteModalTitle">Add Note</h3>
+        <button class="text-btn" data-close-sheet="noteModalSheet">Cancel</button>
+      </div>
+      <form id="noteForm">
+        <input type="hidden" id="editNoteId" />
+        <div class="field">
+          <label class="field-label" for="noteCategorySelect">Category</label>
+          <select class="select" id="noteCategorySelect">
+            <option value="food">Food</option>
+            <option value="transit">Transit (MRT / EasyCard)</option>
+            <option value="packing">Packing &amp; Reminders</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="noteTitleInput">Title</label>
+          <input class="input" type="text" id="noteTitleInput" placeholder="e.g. Pepper Buns at Raohe entrance" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="noteBodyInput">Details (Optional)</label>
+          <textarea class="textarea" id="noteBodyInput" placeholder="Add directions, tips, or checklist notes..."></textarea>
+        </div>
+        <div class="field" style="display:flex; gap:18px; align-items:center;">
+          <label style="display:inline-flex; align-items:center; gap:7px; font-size:14px; cursor:pointer;">
+            <input type="checkbox" id="noteCheckableInput" style="accent-color:var(--accent); width:17px; height:17px;" />
+            Checklist item
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:7px; font-size:14px; cursor:pointer;">
+            <input type="checkbox" id="notePinnedInput" style="accent-color:var(--ios-amber); width:17px; height:17px;" />
+            Pin to top
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Note</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div class="sheet-backdrop" id="settingsSheet">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Settings &amp; Backup</h3>
+        <button class="text-btn" data-close-sheet="settingsSheet">Done</button>
+      </div>
+
+      <p style="font-size:13px; color:var(--text-secondary); margin:0 0 12px;">
+        All changes save automatically to your browser's local storage. Export a JSON backup anytime to move data across devices or keep a copy safe.
+      </p>
+
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button class="btn btn-primary btn-grow" id="exportJsonBtn">Export Backup (JSON)</button>
+        <button class="btn btn-secondary" id="copyJsonBtn">Copy JSON</button>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:10px;">
+        <label class="btn btn-secondary btn-grow" for="importJsonFileInput" style="cursor:pointer;">
+          Import Backup File
+          <input type="file" id="importJsonFileInput" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button class="btn btn-secondary" id="togglePasteImportBtn">Paste JSON</button>
+      </div>
+
+      <div id="pasteImportBox" style="display:none; margin-top:10px;">
+        <textarea class="textarea" id="pasteImportTextarea" placeholder="Paste exported Taiwan 2027 Hub JSON here..."></textarea>
+        <button class="btn btn-blue btn-block btn-sm" id="applyPasteImportBtn" style="margin-top:8px;">Restore Pasted Backup</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div>
+        <div class="meta-kv">
+          <span>Connection</span>
+          <span id="settingsOnlineStatus">Online</span>
+        </div>
+        <div class="meta-kv">
+          <span>Offline Cache (SW)</span>
+          <span id="settingsSwStatus">Checking...</span>
+        </div>
+        <div class="meta-kv">
+          <span>Last Saved</span>
+          <span id="settingsLastSaved" class="tabular">--</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="btn btn-danger btn-block" id="resetAppDataBtn">Reset All Data to Defaults</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'taiwan2027Hub_state_v1';
+      const DEFAULT_EXCHANGE_RATE = 33.05;
+      const TAB_TITLES = {
+        home: 'Home',
+        flights: 'Flights',
+        itinerary: 'Itinerary',
+        notes: 'Notes'
+      };
+
+      const DEFAULT_DAY_HINTS = {
+        1: 'Departure from Texas Triangle',
+        2: 'Arrive Taipei (TPE) & Settle In',
+        3: 'Taipei Highlights',
+        4: 'Day Trip (Jiufen / Shifen or Beitou)',
+        5: 'Culture, Cafes & Neighborhoods',
+        6: 'High-Speed Rail or Nature Day',
+        7: 'Markets, Shopping & Street Food',
+        8: 'Last Full Day & Souvenirs',
+        9: 'Fly Home to Texas'
+      };
+
+      const STARTER_NOTES = {
+        food: [
+          { title: 'Beef Noodle Soup (Yongkang or Lin Dong Fang)', body: 'Classic Taiwanese comfort bowl — try braised (hong shao) or clear broth.', checkable: true, done: false, pinned: false },
+          { title: 'Raohe Night Market — Fuzhou Black Pepper Bun', body: 'Grab right by the Songshan Ciyou Temple entrance before lines peak.', checkable: true, done: false, pinned: false },
+          { title: 'Traditional Taiwanese Breakfast (Dan Bing & Dou Jiang)', body: 'Egg crepe, fan tuan rice roll, and warm soy milk.', checkable: true, done: false, pinned: false }
+        ],
+        transit: [
+          { title: 'Pick up an EasyCard at TPE Airport', body: 'Works on Taoyuan Airport MRT, Taipei MRT, buses, YouBike, and convenience stores (7-Eleven / FamilyMart).', checkable: true, done: false, pinned: true },
+          { title: 'Taoyuan Airport MRT Express Train', body: 'Purple Express line reaches Taipei Main Station in ~35 minutes.', checkable: true, done: false, pinned: false },
+          { title: 'Taiwan High Speed Rail (THSR) Early Bird', body: 'Book early if taking a day trip south (Taichung / Tainan / Kaohsiung).', checkable: true, done: false, pinned: false }
+        ],
+        packing: [
+          { title: 'Passport valid 6+ months past October 2027', body: 'US passport holders get visa-exempt entry up to 90 days.', checkable: true, done: false, pinned: true },
+          { title: 'Taiwan eSIM & Portable Power Bank', body: 'US plugs (Type A/B, 110V) work in Taiwan without an adapter.', checkable: true, done: false, pinned: false },
+          { title: 'Carry TWD Cash for Night Markets', body: 'Many street stalls are cash-only; airport ATMs offer solid rates.', checkable: true, done: false, pinned: false }
+        ]
+      };
+
+      function createDefaultState() {
+        const days = {};
+        for (let i = 1; i <= 9; i++) {
+          days[i] = {
+            theme: '',
+            items: []
+          };
+        }
+        return {
+          version: 1,
+          updatedAt: new Date().toISOString(),
+          trip: {
+            departDate: '2027-10-16',
+            returnDate: '2027-10-24'
+          },
+          savings: {
+            goal: 2300,
+            transferAmount: 545,
+            scheduleStart: '2027-01-07',
+            cadenceDays: 14,
+            targetDate: '2027-03-04',
+            transfers: []
+          },
+          currency: {
+            rate: DEFAULT_EXCHANGE_RATE,
+            lastTwd: '1000'
+          },
+          flightSearch: {
+            origin: 'AUS',
+            dest: 'TPE',
+            outboundDate: '2027-10-16',
+            returnDate: '2027-10-24',
+            datesSynced: true
+          },
+          flights: [],
+          itinerary: {
+            selectedDay: 1,
+            viewMode: 'single',
+            days
+          },
+          notes: []
+        };
+      }
+
+      let state = loadState();
+      let activeTab = 'home';
+      let flightAirportFilter = 'ALL';
+      let flightSortMode = 'price'; // 'price' | 'date'
+      let activeNoteCategory = 'food';
+      let savingsLogOpen = false;
+      let resetConfirmArmed = false;
+      let toastTimer = null;
+
+      // ---------- Helpers ----------
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeUrl(raw) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) return '';
+        let candidate = trimmed;
+        if (!/^https?:\/\//i.test(candidate)) {
+          candidate = 'https://' + candidate;
+        }
+        try {
+          const u = new URL(candidate);
+          if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+        } catch (_) {}
+        return '';
+      }
+
+      function parseLocalDate(isoStr) {
+        if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return null;
+        const [y, m, d] = isoStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function toIsoDate(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function todayIso() {
+        return toIsoDate(new Date());
+      }
+
+      function formatShortDate(isoStr, includeYear = true) {
+        const d = parseLocalDate(isoStr);
+        if (!d) return '--';
+        return d.toLocaleDateString('en-US', includeYear
+          ? { month: 'short', day: 'numeric', year: 'numeric' }
+          : { month: 'short', day: 'numeric' }
+        );
+      }
+
+      function formatWeekdayDate(isoStr, includeYear = true) {
+        const d = parseLocalDate(isoStr);
+        if (!d) return '--';
+        return d.toLocaleDateString('en-US', includeYear
+          ? { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }
+          : { weekday: 'short', month: 'short', day: 'numeric' }
+        );
+      }
+
+      function formatMoney(num, decimals = 2) {
+        const val = Number(num) || 0;
+        const abs = Math.abs(val).toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+        return (val < 0 ? '-$' : '$') + abs;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      // ---------- Persistence ----------
+      function mergeWithDefaults(parsed) {
+        const def = createDefaultState();
+        if (!parsed || typeof parsed !== 'object') return def;
+        const merged = {
+          ...def,
+          ...parsed,
+          trip: { ...def.trip, ...(parsed.trip || {}) },
+          savings: {
+            ...def.savings,
+            ...(parsed.savings || {}),
+            transfers: Array.isArray(parsed.savings?.transfers) ? parsed.savings.transfers : []
+          },
+          currency: { ...def.currency, ...(parsed.currency || {}) },
+          flightSearch: { ...def.flightSearch, ...(parsed.flightSearch || {}) },
+          flights: Array.isArray(parsed.flights) ? parsed.flights : [],
+          itinerary: {
+            ...def.itinerary,
+            ...(parsed.itinerary || {}),
+            days: { ...def.itinerary.days }
+          },
+          notes: Array.isArray(parsed.notes) ? parsed.notes : []
+        };
+        for (let i = 1; i <= 9; i++) {
+          const srcDay = parsed.itinerary?.days?.[i];
+          merged.itinerary.days[i] = {
+            theme: typeof srcDay?.theme === 'string' ? srcDay.theme : '',
+            items: Array.isArray(srcDay?.items) ? srcDay.items : []
+          };
+        }
+        return merged;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          return mergeWithDefaults(JSON.parse(raw));
+        } catch (_) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        state.updatedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {
+          showToast('Storage full — export a JSON backup');
+        }
+        updateSettingsMeta();
+      }
+
+      // ---------- Modal Sheet Helpers ----------
+      function openSheet(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeSheet(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      document.querySelectorAll('.sheet-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      document.querySelectorAll('[data-close-sheet]').forEach((btn) => {
+        btn.addEventListener('click', () => closeSheet(btn.dataset.closeSheet));
+      });
+
+      // ---------- Navigation ----------
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        document.getElementById(`tab-${tab}`).classList.add('active');
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        document.getElementById('headerTitle').textContent = TAB_TITLES[tab] || 'Taiwan 2027';
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // ==================== HOME: COUNTDOWN ====================
+      function renderCountdownMeta() {
+        const dep = parseLocalDate(state.trip.departDate);
+        const ret = parseLocalDate(state.trip.returnDate);
+        document.getElementById('homeDepartDate').value = state.trip.departDate;
+        document.getElementById('homeReturnDate').value = state.trip.returnDate;
+
+        if (dep && ret) {
+          const diffDays = Math.max(1, Math.round((ret - dep) / 86400000) + 1);
+          const depDay = dep.toLocaleDateString('en-US', { weekday: 'short' });
+          const retDay = ret.toLocaleDateString('en-US', { weekday: 'short' });
+          document.getElementById('tripDurationBadge').textContent = `${diffDays} Days · ${depDay}–${retDay}`;
+          document.getElementById('tripDatesSummary').textContent =
+            `${formatWeekdayDate(state.trip.departDate)} → ${formatWeekdayDate(state.trip.returnDate)}`;
+        }
+        tickCountdown();
+      }
+
+      function tickCountdown() {
+        const dep = parseLocalDate(state.trip.departDate);
+        const ret = parseLocalDate(state.trip.returnDate);
+        if (!dep) return;
+
+        // Target 8:00 AM local on departure day
+        const depTarget = new Date(dep.getFullYear(), dep.getMonth(), dep.getDate(), 8, 0, 0);
+        const retEnd = ret ? new Date(ret.getFullYear(), ret.getMonth(), ret.getDate(), 23, 59, 59) : depTarget;
+        const now = new Date();
+        const banner = document.getElementById('countdownBannerText');
+
+        if (now >= depTarget && now <= retEnd) {
+          banner.textContent = 'Trip is underway — enjoy Taiwan!';
+          document.getElementById('cdDays').textContent = '0';
+          document.getElementById('cdHours').textContent = '00';
+          document.getElementById('cdMins').textContent = '00';
+          document.getElementById('cdSecs').textContent = '00';
+          return;
+        }
+        if (now > retEnd) {
+          banner.textContent = 'Trip completed — update dates for your next trip';
+          document.getElementById('cdDays').textContent = '0';
+          document.getElementById('cdHours').textContent = '00';
+          document.getElementById('cdMins').textContent = '00';
+          document.getElementById('cdSecs').textContent = '00';
+          return;
+        }
+
+        banner.textContent = 'Countdown to Taipei Departure';
+        let diff = Math.max(0, Math.floor((depTarget - now) / 1000));
+        const days = Math.floor(diff / 86400);
+        diff %= 86400;
+        const hrs = Math.floor(diff / 3600);
+        diff %= 3600;
+        const mins = Math.floor(diff / 60);
+        const secs = diff % 60;
+
+        document.getElementById('cdDays').textContent = String(days);
+        document.getElementById('cdHours').textContent = String(hrs).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      }
+
+      document.getElementById('toggleTripDatesBtn').addEventListener('click', () => {
+        const drawer = document.getElementById('tripDatesDrawer');
+        const open = drawer.classList.toggle('open');
+        document.getElementById('toggleTripDatesBtn').textContent = open ? 'Done' : 'Edit Dates';
+      });
+
+      function handleTripDateChange() {
+        const dep = document.getElementById('homeDepartDate').value;
+        let ret = document.getElementById('homeReturnDate').value;
+        if (!dep) return;
+        if (ret && ret < dep) {
+          const d = parseLocalDate(dep);
+          d.setDate(d.getDate() + 8);
+          ret = toIsoDate(d);
+          document.getElementById('homeReturnDate').value = ret;
+        }
+        state.trip.departDate = dep;
+        if (ret) state.trip.returnDate = ret;
+
+        if (state.flightSearch.datesSynced) {
+          state.flightSearch.outboundDate = state.trip.departDate;
+          state.flightSearch.returnDate = state.trip.returnDate;
+          renderFlightSearch();
+        }
+        saveState();
+        renderCountdownMeta();
+        renderItinerary();
+        showToast('Trip dates updated');
+      }
+
+      document.getElementById('homeDepartDate').addEventListener('change', handleTripDateChange);
+      document.getElementById('homeReturnDate').addEventListener('change', handleTripDateChange);
+
+      // ==================== HOME: SAVINGS TRACKER ====================
+      function getTotalSaved() {
+        return state.savings.transfers.reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+      }
+
+      function computeProjectedFundedDate(totalSaved) {
+        const goal = Math.max(1, Number(state.savings.goal) || 2300);
+        const remaining = goal - totalSaved;
+        if (remaining <= 0) return 'Funded!';
+        const perTransfer = Number(state.savings.transferAmount) || 545;
+        if (perTransfer <= 0) return '--';
+        const neededTransfers = Math.ceil(remaining / perTransfer);
+        const cadence = Number(state.savings.cadenceDays) || 14;
+        const start = parseLocalDate(state.savings.scheduleStart) || new Date(2027, 0, 7);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        // Find the next scheduled transfer date on or after max(today, start)
+        let nextDate = new Date(start.getTime());
+        const loggedCount = state.savings.transfers.filter((t) => Number(t.amount) > 0).length;
+        if (loggedCount > 0 && today < start) {
+          nextDate.setDate(nextDate.getDate() + loggedCount * cadence);
+        } else {
+          while (nextDate < today) {
+            nextDate.setDate(nextDate.getDate() + cadence);
+          }
+        }
+        const finalDate = new Date(nextDate.getTime());
+        finalDate.setDate(finalDate.getDate() + (neededTransfers - 1) * cadence);
+        return formatShortDate(toIsoDate(finalDate));
+      }
+
+      function renderSavings() {
+        const goal = Math.max(1, Number(state.savings.goal) || 2300);
+        const transferAmt = Number(state.savings.transferAmount) || 545;
+        const saved = getTotalSaved();
+        const remaining = Math.max(0, goal - saved);
+        const pct = Math.max(0, Math.min(100, (saved / goal) * 100));
+        const rawPct = Math.max(0, (saved / goal) * 100);
+
+        const cadenceLabel = Number(state.savings.cadenceDays) === 7
+          ? 'Weekly'
+          : Number(state.savings.cadenceDays) === 30
+            ? 'Monthly'
+            : 'Biweekly';
+
+        document.getElementById('savingsScheduleSubtitle').textContent =
+          `${cadenceLabel} ${formatMoney(transferAmt, transferAmt % 1 === 0 ? 0 : 2)} starting ${formatShortDate(state.savings.scheduleStart)}`;
+
+        document.getElementById('savingsCurrentDisplay').textContent = formatMoney(saved);
+        document.getElementById('savingsGoalDisplay').textContent = `of ${formatMoney(goal)} goal`;
+
+        const pctBadge = document.getElementById('savingsPctBadge');
+        pctBadge.textContent = `${rawPct.toFixed(1)}%`;
+        pctBadge.className = 'pill tabular ' + (rawPct >= 100 ? 'pill-green' : 'pill-accent');
+
+        document.getElementById('savingsProgressBar').style.width = `${pct}%`;
+        document.getElementById('savingsRemainingVal').textContent = remaining <= 0 ? 'Funded!' : formatMoney(remaining);
+        document.getElementById('savingsTargetDateVal').textContent = formatShortDate(state.savings.targetDate);
+        document.getElementById('savingsProjectedVal').textContent = computeProjectedFundedDate(saved);
+
+        const quickLabel = transferAmt % 1 === 0 ? `$${transferAmt.toLocaleString('en-US')}` : formatMoney(transferAmt);
+        document.getElementById('quickAddTransferBtn').textContent = `+ Add ${quickLabel} Transfer`;
+
+        const transfers = state.savings.transfers;
+        document.getElementById('savingsLogCountLabel').textContent = `Transfer History (${transfers.length})`;
+        document.getElementById('savingsLogChevron').textContent = savingsLogOpen ? 'Hide ▴' : 'Show ▾';
+
+        const listEl = document.getElementById('savingsLogList');
+        listEl.classList.toggle('open', savingsLogOpen);
+
+        if (transfers.length === 0) {
+          listEl.innerHTML = `<div style="font-size:13px; color:var(--text-secondary); padding:10px 0;">No transfers logged yet. Tap "+ Add ${escapeHtml(quickLabel)} Transfer" on payday.</div>`;
+        } else {
+          const sorted = [...transfers].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+          listEl.innerHTML = sorted.map((t) => {
+            const amt = Number(t.amount) || 0;
+            const sign = amt >= 0 ? '+' : '';
+            return `
+              <div class="transfer-row">
+                <div class="transfer-meta">
+                  <div class="transfer-note">${escapeHtml(t.note || 'Trip Transfer')}</div>
+                  <div class="transfer-date">${formatShortDate(t.date)}</div>
+                </div>
+                <div class="transfer-right">
+                  <span class="transfer-amt tabular ${amt < 0 ? 'neg' : ''}">${sign}${formatMoney(amt)}</span>
+                  <button class="mini-btn" data-edit-transfer="${t.id}" aria-label="Edit transfer">✎</button>
+                  <button class="mini-btn" data-del-transfer="${t.id}" aria-label="Delete transfer" style="color:var(--ios-red);">✕</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      document.getElementById('quickAddTransferBtn').addEventListener('click', () => {
+        const amt = Number(state.savings.transferAmount) || 545;
+        state.savings.transfers.push({
+          id: uid(),
+          amount: amt,
+          date: todayIso(),
+          note: 'Scheduled Transfer',
+          createdAt: Date.now()
+        });
+        saveState();
+        renderSavings();
+        const saved = getTotalSaved();
+        if (saved >= state.savings.goal) {
+          showToast('Goal reached! Taiwan trip funded!');
+        } else {
+          showToast(`Added ${formatMoney(amt, amt % 1 === 0 ? 0 : 2)} transfer`);
+        }
+      });
+
+      document.getElementById('toggleSavingsLogBtn').addEventListener('click', () => {
+        savingsLogOpen = !savingsLogOpen;
+        renderSavings();
+      });
+
+      document.getElementById('openCustomTransferBtn').addEventListener('click', () => {
+        document.getElementById('transferModalTitle').textContent = 'Add Custom Transfer';
+        document.getElementById('editTransferId').value = '';
+        document.getElementById('transferAmountInput').value = '';
+        document.getElementById('transferDateInput').value = todayIso();
+        document.getElementById('transferNoteInput').value = '';
+        openSheet('customTransferSheet');
+        setTimeout(() => document.getElementById('transferAmountInput').focus(), 120);
+      });
+
+      document.getElementById('savingsLogList').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-transfer]');
+        if (editBtn) {
+          const t = state.savings.transfers.find((x) => x.id === editBtn.dataset.editTransfer);
+          if (!t) return;
+          document.getElementById('transferModalTitle').textContent = 'Edit Transfer';
+          document.getElementById('editTransferId').value = t.id;
+          document.getElementById('transferAmountInput').value = t.amount;
+          document.getElementById('transferDateInput').value = t.date || todayIso();
+          document.getElementById('transferNoteInput').value = t.note || '';
+          openSheet('customTransferSheet');
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-transfer]');
+        if (delBtn) {
+          state.savings.transfers = state.savings.transfers.filter((x) => x.id !== delBtn.dataset.delTransfer);
+          saveState();
+          renderSavings();
+          showToast('Transfer removed');
+        }
+      });
+
+      document.getElementById('customTransferForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editTransferId').value;
+        const amount = parseFloat(document.getElementById('transferAmountInput').value);
+        const date = document.getElementById('transferDateInput').value || todayIso();
+        const note = document.getElementById('transferNoteInput').value.trim() || (amount < 0 ? 'Adjustment' : 'Custom Transfer');
+        if (isNaN(amount) || amount === 0) return;
+
+        if (id) {
+          const idx = state.savings.transfers.findIndex((x) => x.id === id);
+          if (idx !== -1) {
+            state.savings.transfers[idx] = { ...state.savings.transfers[idx], amount, date, note };
+          }
+        } else {
+          state.savings.transfers.push({ id: uid(), amount, date, note, createdAt: Date.now() });
+        }
+        saveState();
+        renderSavings();
+        closeSheet('customTransferSheet');
+        showToast(id ? 'Transfer updated' : 'Transfer added');
+      });
+
+      document.getElementById('openSavingsSettingsBtn').addEventListener('click', () => {
+        document.getElementById('goalAmountInput').value = state.savings.goal;
+        document.getElementById('defaultTransferInput').value = state.savings.transferAmount;
+        document.getElementById('scheduleStartInput').value = state.savings.scheduleStart;
+        document.getElementById('targetFundedDateInput').value = state.savings.targetDate;
+        document.getElementById('cadenceSelect').value = String(state.savings.cadenceDays || 14);
+        openSheet('savingsSettingsSheet');
+      });
+
+      document.getElementById('savingsSettingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const goal = parseFloat(document.getElementById('goalAmountInput').value);
+        const transferAmount = parseFloat(document.getElementById('defaultTransferInput').value);
+        const scheduleStart = document.getElementById('scheduleStartInput').value;
+        const targetDate = document.getElementById('targetFundedDateInput').value;
+        const cadenceDays = parseInt(document.getElementById('cadenceSelect').value, 10) || 14;
+        if (goal > 0) state.savings.goal = goal;
+        if (transferAmount > 0) state.savings.transferAmount = transferAmount;
+        if (scheduleStart) state.savings.scheduleStart = scheduleStart;
+        if (targetDate) state.savings.targetDate = targetDate;
+        state.savings.cadenceDays = cadenceDays;
+        saveState();
+        renderSavings();
+        renderFlights();
+        closeSheet('savingsSettingsSheet');
+        showToast('Savings settings saved');
+      });
+
+      // ==================== HOME: CURRENCY CONVERTER ====================
+      const twdInput = document.getElementById('twdInput');
+      const usdInput = document.getElementById('usdInput');
+      const rateInput = document.getElementById('exchangeRateInput');
+
+      function initCurrency() {
+        const rate = Number(state.currency.rate) || DEFAULT_EXCHANGE_RATE;
+        rateInput.value = rate;
+        twdInput.value = state.currency.lastTwd ?? '1000';
+        syncFromTwd(false);
+      }
+
+      function syncFromTwd(persist = true) {
+        const rate = parseFloat(rateInput.value) || DEFAULT_EXCHANGE_RATE;
+        const twd = parseFloat(twdInput.value);
+        if (isNaN(twd)) {
+          usdInput.value = '';
+        } else {
+          usdInput.value = (twd / rate).toFixed(2);
+        }
+        if (persist) {
+          state.currency.lastTwd = twdInput.value;
+          saveState();
+        }
+      }
+
+      function syncFromUsd() {
+        const rate = parseFloat(rateInput.value) || DEFAULT_EXCHANGE_RATE;
+        const usd = parseFloat(usdInput.value);
+        if (isNaN(usd)) {
+          twdInput.value = '';
+        } else {
+          twdInput.value = Math.round(usd * rate).toString();
+        }
+        state.currency.lastTwd = twdInput.value;
+        saveState();
+      }
+
+      twdInput.addEventListener('input', () => syncFromTwd(true));
+      usdInput.addEventListener('input', () => syncFromUsd());
+      rateInput.addEventListener('input', () => {
+        const val = parseFloat(rateInput.value);
+        if (val > 0) {
+          state.currency.rate = val;
+          syncFromTwd(true);
+        }
+      });
+
+      document.getElementById('twdQuickChips').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-twd]');
+        if (!chip) return;
+        twdInput.value = chip.dataset.twd;
+        syncFromTwd(true);
+      });
+
+      document.getElementById('clearCurrencyBtn').addEventListener('click', () => {
+        twdInput.value = '';
+        usdInput.value = '';
+        state.currency.lastTwd = '';
+        saveState();
+        twdInput.focus();
+      });
+
+      document.getElementById('resetRateBtn').addEventListener('click', () => {
+        state.currency.rate = DEFAULT_EXCHANGE_RATE;
+        rateInput.value = DEFAULT_EXCHANGE_RATE;
+        syncFromTwd(true);
+        showToast(`Rate reset to ${DEFAULT_EXCHANGE_RATE} TWD`);
+      });
+
+      // ==================== TAB 2: FLIGHTS ====================
+      function buildGoogleFlightsUrl(origin, dest, outbound, ret) {
+        const cleanOrigin = encodeURIComponent(origin || 'AUS').replace(/%2C/gi, ',');
+        const cleanDest = encodeURIComponent((dest || 'TPE').toUpperCase());
+        return `https://www.google.com/travel/flights?q=Flights+to+${cleanDest}+from+${cleanOrigin}+on+${outbound}+through+${ret}&curr=USD`;
+      }
+
+      function formatSkyDate(iso) {
+        return (iso || '').replace(/-/g, '').slice(2); // YYMMDD
+      }
+
+      function renderFlightSearch() {
+        const fs = state.flightSearch;
+        document.querySelectorAll('#airportSelector .airport-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.origin === fs.origin);
+        });
+        document.getElementById('flightDestInput').value = fs.dest || 'TPE';
+        document.getElementById('flightOutboundDate').value = fs.outboundDate || state.trip.departDate;
+        document.getElementById('flightReturnDate').value = fs.returnDate || state.trip.returnDate;
+
+        const outOfSync = fs.outboundDate !== state.trip.departDate || fs.returnDate !== state.trip.returnDate;
+        document.getElementById('syncFlightDatesBtn').style.display = outOfSync ? 'inline-block' : 'none';
+
+        const dest = (fs.dest || 'TPE').trim().toUpperCase() || 'TPE';
+        const origin = fs.origin || 'AUS';
+        const outDate = fs.outboundDate || state.trip.departDate;
+        const retDate = fs.returnDate || state.trip.returnDate;
+
+        document.getElementById('googleFlightsLaunchLink').href = buildGoogleFlightsUrl(origin, dest, outDate, retDate);
+
+        // Secondary power-search links
+        const kayakOrigin = origin.replace(/\s+/g, '');
+        document.getElementById('kayakLaunchLink').href =
+          `https://www.kayak.com/flights/${encodeURIComponent(kayakOrigin).replace(/%2C/gi, ',')}-${encodeURIComponent(dest)}/${outDate}/${retDate}?sort=bestflight_a`;
+
+        const singleOrigin = origin.includes(',') ? 'aus' : origin.toLowerCase();
+        document.getElementById('skyscannerLaunchLink').href =
+          `https://www.skyscanner.com/transport/flights/${singleOrigin}/${dest.toLowerCase()}/${formatSkyDate(outDate)}/${formatSkyDate(retDate)}/`;
+
+        document.getElementById('exploreLaunchLink').href =
+          `https://www.google.com/travel/explore?q=Flights+to+Taiwan+from+${encodeURIComponent(origin).replace(/%2C/gi, ',')}&curr=USD`;
+      }
+
+      document.getElementById('airportSelector').addEventListener('click', (e) => {
+        const btn = e.target.closest('.airport-btn');
+        if (!btn) return;
+        state.flightSearch.origin = btn.dataset.origin;
+        saveState();
+        renderFlightSearch();
+      });
+
+      document.querySelectorAll('[data-dest]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.flightSearch.dest = btn.dataset.dest;
+          saveState();
+          renderFlightSearch();
+        });
+      });
+
+      document.getElementById('flightDestInput').addEventListener('input', (e) => {
+        state.flightSearch.dest = e.target.value.toUpperCase().replace(/[^A-Z,]/g, '') || 'TPE';
+        saveState();
+        renderFlightSearch();
+      });
+
+      function handleFlightSearchDatesChange() {
+        const outD = document.getElementById('flightOutboundDate').value;
+        const retD = document.getElementById('flightReturnDate').value;
+        if (outD) state.flightSearch.outboundDate = outD;
+        if (retD) state.flightSearch.returnDate = retD;
+        state.flightSearch.datesSynced =
+          state.flightSearch.outboundDate === state.trip.departDate &&
+          state.flightSearch.returnDate === state.trip.returnDate;
+        saveState();
+        renderFlightSearch();
+      }
+
+      document.getElementById('flightOutboundDate').addEventListener('change', handleFlightSearchDatesChange);
+      document.getElementById('flightReturnDate').addEventListener('change', handleFlightSearchDatesChange);
+
+      document.getElementById('syncFlightDatesBtn').addEventListener('click', () => {
+        state.flightSearch.outboundDate = state.trip.departDate;
+        state.flightSearch.returnDate = state.trip.returnDate;
+        state.flightSearch.datesSynced = true;
+        saveState();
+        renderFlightSearch();
+        showToast('Synced with Home trip dates');
+      });
+
+      function renderFlights() {
+        const allFlights = state.flights || [];
+        document.getElementById('flightLogCountText').textContent =
+          `${allFlights.length} fare${allFlights.length === 1 ? '' : 's'} logged`;
+
+        // Lowest flight highlight across all logged fares
+        const lowestCard = document.getElementById('lowestFlightCard');
+        if (allFlights.length === 0) {
+          lowestCard.style.display = 'none';
+        } else {
+          const lowest = allFlights.reduce((min, f) => (Number(f.price) < Number(min.price) ? f : min), allFlights[0]);
+          const budgetShare = Math.round((Number(lowest.price) / Math.max(1, state.savings.goal)) * 100);
+          const safeUrl = sanitizeUrl(lowest.url);
+          lowestCard.style.display = 'block';
+          lowestCard.innerHTML = `
+            <div class="card-header" style="margin-bottom:8px;">
+              <span class="pill pill-green">★ Lowest Logged Fare</span>
+              <span class="pill tabular">${budgetShare}% of trip goal</span>
+            </div>
+            <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div class="tabular" style="font-size:30px; font-weight:800; color:var(--ios-green); line-height:1.1;">
+                  ${formatMoney(lowest.price, 0)}
+                </div>
+                <div style="font-size:14px; font-weight:600; margin-top:4px;">
+                  ${escapeHtml(lowest.airport)} → TPE · ${escapeHtml(lowest.airline)}
+                </div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                  Checked ${formatShortDate(lowest.dateChecked)}
+                </div>
+              </div>
+              ${safeUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Open Link ↗</a>` : ''}
+            </div>
+            ${lowest.notes ? `<div class="flight-notes">${escapeHtml(lowest.notes)}</div>` : ''}
+          `;
+        }
+
+        // Filtered & sorted list
+        const lowestId = allFlights.length
+          ? allFlights.reduce((min, f) => (Number(f.price) < Number(min.price) ? f : min), allFlights[0]).id
+          : null;
+
+        let filtered = flightAirportFilter === 'ALL'
+          ? [...allFlights]
+          : allFlights.filter((f) => f.airport === flightAirportFilter);
+
+        if (flightSortMode === 'price') {
+          filtered.sort((a, b) => Number(a.price) - Number(b.price) || (b.dateChecked || '').localeCompare(a.dateChecked || ''));
+        } else {
+          filtered.sort((a, b) => (b.dateChecked || '').localeCompare(a.dateChecked || '') || Number(a.price) - Number(b.price));
+        }
+
+        document.getElementById('toggleFlightSortBtn').textContent =
+          flightSortMode === 'price' ? 'Sort: Lowest ↑' : 'Sort: Newest ↓';
+
+        const listEl = document.getElementById('flightLogList');
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="card empty-state">
+              <div class="empty-icon">✈️</div>
+              <div class="empty-title">${allFlights.length === 0 ? 'No flight prices logged yet' : `No fares logged for ${escapeHtml(flightAirportFilter)}`}</div>
+              <p class="empty-text">Launch a Google Flights search above and save the best fares you spot to track trends.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((f) => {
+          const isLowest = f.id === lowestId;
+          const safeUrl = sanitizeUrl(f.url);
+          return `
+            <div class="flight-item ${isLowest ? 'lowest' : ''}">
+              <div class="flight-top">
+                <div>
+                  <div class="flight-price tabular">${formatMoney(f.price, 0)}</div>
+                  <div class="flight-meta">
+                    <strong style="color:var(--text-primary);">${escapeHtml(f.airline)}</strong> · Checked ${formatShortDate(f.dateChecked)}
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  ${isLowest ? '<span class="pill pill-green">Best</span>' : ''}
+                  <span class="pill pill-accent">${escapeHtml(f.airport)}</span>
+                </div>
+              </div>
+              ${f.notes ? `<div class="flight-notes">${escapeHtml(f.notes)}</div>` : ''}
+              <div class="flight-actions">
+                <div>
+                  ${safeUrl
+                    ? `<a class="text-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Open Google Flights ↗</a>`
+                    : `<span style="font-size:12px; color:var(--text-tertiary);">No link saved</span>`
+                  }
+                </div>
+                <div style="display:flex; gap:12px;">
+                  <button class="text-btn" data-edit-flight="${f.id}" style="font-size:13px;">Edit</button>
+                  <button class="text-btn text-btn-danger" data-del-flight="${f.id}" style="font-size:13px;">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('flightAirportFilter').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-filter]');
+        if (!chip) return;
+        flightAirportFilter = chip.dataset.filter;
+        document.querySelectorAll('#flightAirportFilter .chip').forEach((c) => {
+          c.classList.toggle('active', c.dataset.filter === flightAirportFilter);
+        });
+        renderFlights();
+      });
+
+      document.getElementById('toggleFlightSortBtn').addEventListener('click', () => {
+        flightSortMode = flightSortMode === 'price' ? 'date' : 'price';
+        renderFlights();
+      });
+
+      document.getElementById('openAddFlightBtn').addEventListener('click', () => {
+        document.getElementById('flightModalTitle').textContent = 'Log Flight Price';
+        document.getElementById('editFlightId').value = '';
+        document.getElementById('flightPriceInput').value = '';
+        document.getElementById('flightDateCheckedInput').value = todayIso();
+        const defaultAp = ['AUS', 'IAH', 'DFW', 'SAT'].includes(state.flightSearch.origin)
+          ? state.flightSearch.origin
+          : 'AUS';
+        document.getElementById('flightAirportInput').value = defaultAp;
+        document.getElementById('flightAirlineInput').value = '';
+        document.getElementById('flightUrlInput').value = '';
+        document.getElementById('flightNotesInput').value = '';
+        openSheet('flightModalSheet');
+        setTimeout(() => document.getElementById('flightPriceInput').focus(), 120);
+      });
+
+      document.getElementById('airlineQuickChips').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-airline]');
+        if (!chip) return;
+        document.getElementById('flightAirlineInput').value = chip.dataset.airline;
+      });
+
+      document.getElementById('flightLogList').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-flight]');
+        if (editBtn) {
+          const f = state.flights.find((x) => x.id === editBtn.dataset.editFlight);
+          if (!f) return;
+          document.getElementById('flightModalTitle').textContent = 'Edit Flight Entry';
+          document.getElementById('editFlightId').value = f.id;
+          document.getElementById('flightPriceInput').value = f.price;
+          document.getElementById('flightDateCheckedInput').value = f.dateChecked || todayIso();
+          document.getElementById('flightAirportInput').value = f.airport || 'AUS';
+          document.getElementById('flightAirlineInput').value = f.airline || '';
+          document.getElementById('flightUrlInput').value = f.url || '';
+          document.getElementById('flightNotesInput').value = f.notes || '';
+          openSheet('flightModalSheet');
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-flight]');
+        if (delBtn) {
+          state.flights = state.flights.filter((x) => x.id !== delBtn.dataset.delFlight);
+          saveState();
+          renderFlights();
+          showToast('Flight entry deleted');
+        }
+      });
+
+      document.getElementById('flightForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editFlightId').value;
+        const price = parseFloat(document.getElementById('flightPriceInput').value);
+        const dateChecked = document.getElementById('flightDateCheckedInput').value || todayIso();
+        const airport = document.getElementById('flightAirportInput').value || 'AUS';
+        const airline = document.getElementById('flightAirlineInput').value.trim();
+        const url = sanitizeUrl(document.getElementById('flightUrlInput').value);
+        const notes = document.getElementById('flightNotesInput').value.trim();
+        if (isNaN(price) || price <= 0 || !airline) return;
+
+        if (id) {
+          const idx = state.flights.findIndex((x) => x.id === id);
+          if (idx !== -1) {
+            state.flights[idx] = { ...state.flights[idx], price, dateChecked, airport, airline, url, notes };
+          }
+        } else {
+          state.flights.push({ id: uid(), price, dateChecked, airport, airline, url, notes });
+        }
+        saveState();
+        renderFlights();
+        closeSheet('flightModalSheet');
+        showToast(id ? 'Flight updated' : 'Flight price logged');
+      });
+
+      // ==================== TAB 3: ITINERARY ====================
+      function getDayDateIso(dayNum) {
+        const dep = parseLocalDate(state.trip.departDate) || new Date(2027, 9, 16);
+        const d = new Date(dep.getTime());
+        d.setDate(d.getDate() + (dayNum - 1));
+        return toIsoDate(d);
+      }
+
+      function renderDayCardHtml(dayNum) {
+        const dayData = state.itinerary.days[dayNum] || { theme: '', items: [] };
+        const iso = getDayDateIso(dayNum);
+        const dateLabel = formatWeekdayDate(iso, false);
+        const doneCount = dayData.items.filter((i) => i.done).length;
+        const totalCount = dayData.items.length;
+
+        const itemsHtml = totalCount === 0
+          ? `<div style="font-size:13px; color:var(--text-secondary); padding:8px 0 4px;">No activities added yet for Day ${dayNum}.</div>`
+          : dayData.items.map((item, idx) => `
+              <div class="checklist-item">
+                <button class="check-circle ${item.done ? 'checked' : ''}" data-itin-toggle="${dayNum}:${item.id}" aria-label="Toggle done">
+                  ${item.done ? '✓' : ''}
+                </button>
+                <div class="item-body">
+                  <div class="item-title ${item.done ? 'done' : ''}">
+                    ${item.time ? `<span class="item-tag">${escapeHtml(item.time)}</span>` : ''}${escapeHtml(item.title)}
+                  </div>
+                  ${item.note ? `<div class="item-sub">${escapeHtml(item.note)}</div>` : ''}
+                </div>
+                <div class="item-controls">
+                  ${idx > 0 ? `<button class="mini-btn" data-itin-move="${dayNum}:${item.id}:-1" aria-label="Move up">↑</button>` : ''}
+                  ${idx < totalCount - 1 ? `<button class="mini-btn" data-itin-move="${dayNum}:${item.id}:1" aria-label="Move down">↓</button>` : ''}
+                  <button class="mini-btn" data-itin-edit="${dayNum}:${item.id}" aria-label="Edit activity">✎</button>
+                  <button class="mini-btn" data-itin-del="${dayNum}:${item.id}" aria-label="Delete activity" style="color:var(--ios-red);">✕</button>
+                </div>
+              </div>
+            `).join('');
+
+        return `
+          <div class="card" data-day-card="${dayNum}">
+            <div class="card-header" style="margin-bottom:6px;">
+              <div>
+                <h2 class="card-title">Day ${dayNum} <span style="font-weight:500; color:var(--text-secondary); font-size:14px;">· ${dateLabel}</span></h2>
+              </div>
+              <span class="pill tabular">${doneCount}/${totalCount}</span>
+            </div>
+
+            <input
+              class="day-theme-input"
+              type="text"
+              data-day-theme="${dayNum}"
+              value="${escapeHtml(dayData.theme || '')}"
+              placeholder="${escapeHtml(DEFAULT_DAY_HINTS[dayNum] || 'Add day theme...')}"
+            />
+
+            <form class="quick-add-row" data-day-add-form="${dayNum}">
+              <input class="input" type="text" data-day-add-input="${dayNum}" placeholder="Add activity or place..." />
+              <button type="submit" class="btn btn-primary" style="padding:0 15px;">+</button>
+            </form>
+
+            <div>${itemsHtml}</div>
+          </div>
+        `;
+      }
+
+      function renderItinerary() {
+        const viewMode = state.itinerary.viewMode || 'single';
+        const selectedDay = state.itinerary.selectedDay || 1;
+
+        document.querySelectorAll('#itinViewToggle .seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.view === viewMode);
+        });
+
+        let totalAll = 0;
+        let doneAll = 0;
+        let stripHtml = '';
+        for (let i = 1; i <= 9; i++) {
+          const d = state.itinerary.days[i] || { items: [] };
+          totalAll += d.items.length;
+          doneAll += d.items.filter((x) => x.done).length;
+          const shortD = formatShortDate(getDayDateIso(i), false);
+          stripHtml += `
+            <button class="day-pill ${selectedDay === i && viewMode === 'single' ? 'active' : ''} ${d.items.length > 0 ? 'has-items' : ''}" data-select-day="${i}">
+              <div class="day-pill-num">Day ${i}</div>
+              <div class="day-pill-date">${shortD}</div>
+              <span class="day-pill-dot"></span>
+            </button>
+          `;
+        }
+        document.getElementById('itinOverallProgress').textContent = `${doneAll}/${totalAll} done`;
+
+        const stripEl = document.getElementById('dayStrip');
+        stripEl.style.display = viewMode === 'single' ? 'flex' : 'none';
+        stripEl.innerHTML = stripHtml;
+
+        const container = document.getElementById('itineraryContent');
+        if (viewMode === 'single') {
+          container.innerHTML = renderDayCardHtml(selectedDay);
+        } else {
+          let allHtml = '';
+          for (let i = 1; i <= 9; i++) {
+            allHtml += renderDayCardHtml(i);
+          }
+          container.innerHTML = allHtml;
+        }
+      }
+
+      document.getElementById('itinViewToggle').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-view]');
+        if (!btn) return;
+        state.itinerary.viewMode = btn.dataset.view;
+        saveState();
+        renderItinerary();
+      });
+
+      document.getElementById('dayStrip').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-select-day]');
+        if (!pill) return;
+        state.itinerary.selectedDay = parseInt(pill.dataset.selectDay, 10);
+        saveState();
+        renderItinerary();
+      });
+
+      const itinContent = document.getElementById('itineraryContent');
+
+      itinContent.addEventListener('change', (e) => {
+        const themeInput = e.target.closest('[data-day-theme]');
+        if (themeInput) {
+          const dayNum = parseInt(themeInput.dataset.dayTheme, 10);
+          state.itinerary.days[dayNum].theme = themeInput.value.trim();
+          saveState();
+        }
+      });
+
+      itinContent.addEventListener('submit', (e) => {
+        const form = e.target.closest('[data-day-add-form]');
+        if (!form) return;
+        e.preventDefault();
+        const dayNum = parseInt(form.dataset.dayAddForm, 10);
+        const input = form.querySelector('[data-day-add-input]');
+        const title = input.value.trim();
+        if (!title) return;
+        state.itinerary.days[dayNum].items.push({
+          id: uid(),
+          title,
+          time: '',
+          note: '',
+          done: false
+        });
+        saveState();
+        renderItinerary();
+        const nextInput = document.querySelector(`[data-day-add-input="${dayNum}"]`);
+        if (nextInput) nextInput.focus();
+      });
+
+      itinContent.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-itin-toggle]');
+        if (toggleBtn) {
+          const [dayStr, itemId] = toggleBtn.dataset.itinToggle.split(':');
+          const day = state.itinerary.days[parseInt(dayStr, 10)];
+          const item = day?.items.find((x) => x.id === itemId);
+          if (item) {
+            item.done = !item.done;
+            saveState();
+            renderItinerary();
+          }
+          return;
+        }
+
+        const moveBtn = e.target.closest('[data-itin-move]');
+        if (moveBtn) {
+          const [dayStr, itemId, dirStr] = moveBtn.dataset.itinMove.split(':');
+          const items = state.itinerary.days[parseInt(dayStr, 10)]?.items;
+          if (!items) return;
+          const idx = items.findIndex((x) => x.id === itemId);
+          const target = idx + parseInt(dirStr, 10);
+          if (idx >= 0 && target >= 0 && target < items.length) {
+            [items[idx], items[target]] = [items[target], items[idx]];
+            saveState();
+            renderItinerary();
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-itin-edit]');
+        if (editBtn) {
+          const [dayStr, itemId] = editBtn.dataset.itinEdit.split(':');
+          const dayNum = parseInt(dayStr, 10);
+          const item = state.itinerary.days[dayNum]?.items.find((x) => x.id === itemId);
+          if (!item) return;
+          document.getElementById('itinModalTitle').textContent = `Edit Day ${dayNum} Activity`;
+          document.getElementById('editItinDay').value = String(dayNum);
+          document.getElementById('editItinItemId').value = item.id;
+          document.getElementById('itinItemTitleInput').value = item.title;
+          document.getElementById('itinItemTimeInput').value = item.time || '';
+          document.getElementById('itinItemMoveDay').value = String(dayNum);
+          document.getElementById('itinItemNoteInput').value = item.note || '';
+          openSheet('itinItemSheet');
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-itin-del]');
+        if (delBtn) {
+          const [dayStr, itemId] = delBtn.dataset.itinDel.split(':');
+          const dayNum = parseInt(dayStr, 10);
+          state.itinerary.days[dayNum].items = state.itinerary.days[dayNum].items.filter((x) => x.id !== itemId);
+          saveState();
+          renderItinerary();
+          showToast('Activity removed');
+        }
+      });
+
+      document.getElementById('itinItemForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const origDay = parseInt(document.getElementById('editItinDay').value, 10);
+        const destDay = parseInt(document.getElementById('itinItemMoveDay').value, 10);
+        const itemId = document.getElementById('editItinItemId').value;
+        const title = document.getElementById('itinItemTitleInput').value.trim();
+        const time = document.getElementById('itinItemTimeInput').value;
+        const note = document.getElementById('itinItemNoteInput').value.trim();
+        if (!title) return;
+
+        const origList = state.itinerary.days[origDay].items;
+        const idx = origList.findIndex((x) => x.id === itemId);
+        if (idx === -1) return;
+
+        const updated = { ...origList[idx], title, time, note };
+        if (origDay === destDay) {
+          origList[idx] = updated;
+        } else {
+          origList.splice(idx, 1);
+          state.itinerary.days[destDay].items.push(updated);
+          state.itinerary.selectedDay = destDay;
+        }
+        saveState();
+        renderItinerary();
+        closeSheet('itinItemSheet');
+        showToast(origDay === destDay ? 'Activity saved' : `Moved to Day ${destDay}`);
+      });
+
+      // ==================== TAB 4: NOTES ====================
+      const CATEGORY_META = {
+        food: { label: 'Food', placeholder: 'Quick add food spot or dish...', emptyIcon: '🥟' },
+        transit: { label: 'Transit (MRT / EasyCard)', placeholder: 'Quick add MRT, EasyCard, or train note...', emptyIcon: '🚇' },
+        packing: { label: 'Packing & Reminders', placeholder: 'Quick add packing item or reminder...', emptyIcon: '🎒' }
+      };
+
+      function renderNotes() {
+        const meta = CATEGORY_META[activeNoteCategory];
+        document.querySelectorAll('#notesCategoryTabs .seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.cat === activeNoteCategory);
+        });
+        document.getElementById('quickNoteInput').placeholder = meta.placeholder;
+
+        const filtered = state.notes
+          .filter((n) => n.category === activeNoteCategory)
+          .sort((a, b) => {
+            if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+            if (a.checkable && b.checkable && Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          });
+
+        const container = document.getElementById('notesListContainer');
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="card empty-state">
+              <div class="empty-icon">${meta.emptyIcon}</div>
+              <div class="empty-title">No ${escapeHtml(meta.label)} notes yet</div>
+              <p class="empty-text">Capture ideas fast above, or load a few starter Taiwan tips for this category.</p>
+              <button class="btn btn-secondary btn-sm" id="loadStarterNotesBtn">Add Starter ${escapeHtml(activeNoteCategory.charAt(0).toUpperCase() + activeNoteCategory.slice(1))} Tips</button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="card" style="padding-top:6px; padding-bottom:8px;">
+            ${filtered.map((n) => `
+              <div class="checklist-item">
+                ${n.checkable
+                  ? `<button class="check-circle ${n.done ? 'checked' : ''}" data-note-toggle="${n.id}" aria-label="Toggle done">${n.done ? '✓' : ''}</button>`
+                  : `<span style="width:24px; text-align:center; color:var(--accent); font-weight:700; flex-shrink:0;">•</span>`
+                }
+                <div class="item-body">
+                  <div class="item-title ${n.checkable && n.done ? 'done' : ''}">${escapeHtml(n.title)}</div>
+                  ${n.body ? `<div class="item-sub">${escapeHtml(n.body)}</div>` : ''}
+                </div>
+                <div class="item-controls">
+                  <button class="mini-btn ${n.pinned ? 'pinned' : ''}" data-note-pin="${n.id}" aria-label="Pin note">★</button>
+                  <button class="mini-btn" data-note-edit="${n.id}" aria-label="Edit note">✎</button>
+                  <button class="mini-btn" data-note-del="${n.id}" aria-label="Delete note" style="color:var(--ios-red);">✕</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      document.getElementById('notesCategoryTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeNoteCategory = btn.dataset.cat;
+        renderNotes();
+      });
+
+      function addQuickNote() {
+        const input = document.getElementById('quickNoteInput');
+        const title = input.value.trim();
+        if (!title) return;
+        const checkable = document.getElementById('quickNoteCheckable').checked;
+        state.notes.push({
+          id: uid(),
+          category: activeNoteCategory,
+          title,
+          body: '',
+          checkable,
+          done: false,
+          pinned: false,
+          createdAt: Date.now()
+        });
+        input.value = '';
+        saveState();
+        renderNotes();
+      }
+
+      document.getElementById('quickNoteAddBtn').addEventListener('click', addQuickNote);
+      document.getElementById('quickNoteInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addQuickNote();
+        }
+      });
+
+      document.getElementById('openDetailedNoteBtn').addEventListener('click', () => {
+        document.getElementById('noteModalTitle').textContent = 'Add Detailed Note';
+        document.getElementById('editNoteId').value = '';
+        document.getElementById('noteCategorySelect').value = activeNoteCategory;
+        document.getElementById('noteTitleInput').value = '';
+        document.getElementById('noteBodyInput').value = '';
+        document.getElementById('noteCheckableInput').checked = document.getElementById('quickNoteCheckable').checked;
+        document.getElementById('notePinnedInput').checked = false;
+        openSheet('noteModalSheet');
+        setTimeout(() => document.getElementById('noteTitleInput').focus(), 120);
+      });
+
+      document.getElementById('notesListContainer').addEventListener('click', (e) => {
+        if (e.target.id === 'loadStarterNotesBtn') {
+          const starters = STARTER_NOTES[activeNoteCategory] || [];
+          starters.forEach((s, idx) => {
+            state.notes.push({
+              id: uid(),
+              category: activeNoteCategory,
+              ...s,
+              createdAt: Date.now() - idx * 100
+            });
+          });
+          saveState();
+          renderNotes();
+          showToast('Starter tips added');
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-note-toggle]');
+        if (toggleBtn) {
+          const n = state.notes.find((x) => x.id === toggleBtn.dataset.noteToggle);
+          if (n) {
+            n.done = !n.done;
+            saveState();
+            renderNotes();
+          }
+          return;
+        }
+
+        const pinBtn = e.target.closest('[data-note-pin]');
+        if (pinBtn) {
+          const n = state.notes.find((x) => x.id === pinBtn.dataset.notePin);
+          if (n) {
+            n.pinned = !n.pinned;
+            saveState();
+            renderNotes();
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-note-edit]');
+        if (editBtn) {
+          const n = state.notes.find((x) => x.id === editBtn.dataset.noteEdit);
+          if (!n) return;
+          document.getElementById('noteModalTitle').textContent = 'Edit Note';
+          document.getElementById('editNoteId').value = n.id;
+          document.getElementById('noteCategorySelect').value = n.category;
+          document.getElementById('noteTitleInput').value = n.title;
+          document.getElementById('noteBodyInput').value = n.body || '';
+          document.getElementById('noteCheckableInput').checked = Boolean(n.checkable);
+          document.getElementById('notePinnedInput').checked = Boolean(n.pinned);
+          openSheet('noteModalSheet');
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-note-del]');
+        if (delBtn) {
+          state.notes = state.notes.filter((x) => x.id !== delBtn.dataset.noteDel);
+          saveState();
+          renderNotes();
+          showToast('Note deleted');
+        }
+      });
+
+      document.getElementById('noteForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editNoteId').value;
+        const category = document.getElementById('noteCategorySelect').value;
+        const title = document.getElementById('noteTitleInput').value.trim();
+        const body = document.getElementById('noteBodyInput').value.trim();
+        const checkable = document.getElementById('noteCheckableInput').checked;
+        const pinned = document.getElementById('notePinnedInput').checked;
+        if (!title) return;
+
+        if (id) {
+          const idx = state.notes.findIndex((x) => x.id === id);
+          if (idx !== -1) {
+            state.notes[idx] = { ...state.notes[idx], category, title, body, checkable, pinned };
+          }
+        } else {
+          state.notes.push({
+            id: uid(),
+            category,
+            title,
+            body,
+            checkable,
+            done: false,
+            pinned,
+            createdAt: Date.now()
+          });
+        }
+        activeNoteCategory = category;
+        saveState();
+        renderNotes();
+        closeSheet('noteModalSheet');
+        showToast(id ? 'Note updated' : 'Note saved');
+      });
+
+      // ==================== SETTINGS & BACKUP ====================
+      function updateSettingsMeta() {
+        const online = navigator.onLine;
+        document.getElementById('offlinePill').classList.toggle('visible', !online);
+        document.getElementById('settingsOnlineStatus').textContent = online ? 'Online' : 'Offline';
+        if (state.updatedAt) {
+          const dt = new Date(state.updatedAt);
+          document.getElementById('settingsLastSaved').textContent =
+            dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        }
+      }
+
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        resetConfirmArmed = false;
+        document.getElementById('resetAppDataBtn').textContent = 'Reset All Data to Defaults';
+        document.getElementById('pasteImportBox').style.display = 'none';
+        updateSettingsMeta();
+        openSheet('settingsSheet');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const payload = JSON.stringify(state, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `taiwan-2027-hub-backup-${todayIso()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Backup JSON downloaded');
+      });
+
+      document.getElementById('copyJsonBtn').addEventListener('click', async () => {
+        const payload = JSON.stringify(state, null, 2);
+        try {
+          await navigator.clipboard.writeText(payload);
+          showToast('Backup JSON copied to clipboard');
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = payload;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Backup JSON copied');
+        }
+      });
+
+      function importBackupString(jsonStr) {
+        try {
+          const parsed = JSON.parse(jsonStr);
+          if (!parsed || typeof parsed !== 'object' || (!parsed.trip && !parsed.savings && !parsed.itinerary)) {
+            showToast('Invalid Taiwan 2027 Hub backup file');
+            return false;
+          }
+          state = mergeWithDefaults(parsed);
+          saveState();
+          renderAll();
+          closeSheet('settingsSheet');
+          showToast('Backup restored successfully');
+          return true;
+        } catch (_) {
+          showToast('Could not parse JSON backup');
+          return false;
+        }
+      }
+
+      document.getElementById('importJsonFileInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          importBackupString(String(reader.result || ''));
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('togglePasteImportBtn').addEventListener('click', () => {
+        const box = document.getElementById('pasteImportBox');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+      });
+
+      document.getElementById('applyPasteImportBtn').addEventListener('click', () => {
+        const raw = document.getElementById('pasteImportTextarea').value.trim();
+        if (!raw) return;
+        if (importBackupString(raw)) {
+          document.getElementById('pasteImportTextarea').value = '';
+        }
+      });
+
+      document.getElementById('resetAppDataBtn').addEventListener('click', () => {
+        const btn = document.getElementById('resetAppDataBtn');
+        if (!resetConfirmArmed) {
+          resetConfirmArmed = true;
+          btn.textContent = 'Tap Again to Permanently Reset';
+          return;
+        }
+        state = createDefaultState();
+        saveState();
+        renderAll();
+        closeSheet('settingsSheet');
+        showToast('App reset to defaults');
+      });
+
+      // ==================== SERVICE WORKER & INIT ====================
+      function registerServiceWorker() {
+        const statusEl = document.getElementById('settingsSwStatus');
+        if (!('serviceWorker' in navigator)) {
+          statusEl.textContent = 'Unsupported';
+          return;
+        }
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .then(() => {
+              statusEl.textContent = 'Active (Offline Ready)';
+            })
+            .catch(() => {
+              statusEl.textContent = 'Requires HTTPS';
+            });
+        });
+      }
+
+      function renderAll() {
+        renderCountdownMeta();
+        renderSavings();
+        initCurrency();
+        renderFlightSearch();
+        renderFlights();
+        renderItinerary();
+        renderNotes();
+        updateSettingsMeta();
+      }
+
+      window.addEventListener('online', updateSettingsMeta);
+      window.addEventListener('offline', updateSettingsMeta);
+
+      renderAll();
+      registerServiceWorker();
+      setInterval(tickCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
