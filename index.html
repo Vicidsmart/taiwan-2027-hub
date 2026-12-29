@@ -725,6 +725,42 @@
       color: var(--accent);
     }
 
+    .all4-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 0.5px solid var(--hairline);
+    }
+
+    .all4-panel.visible {
+      display: block;
+    }
+
+    .all4-gf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .all4-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .saved-all4-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--hairline);
+    }
+
     .flight-item {
       background: var(--bg-elevated);
       border: 0.5px solid var(--hairline);
@@ -1429,10 +1465,34 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
           </svg>
-          Search on Google Flights
+          <span id="primaryFlightLaunchText">Search on Google Flights</span>
         </a>
 
-        <div style="display:flex; gap:8px; margin-top:10px;">
+        <div class="all4-panel" id="all4Panel">
+          <p class="all4-note">Google Flights links only pre-fill one origin at a time. Search all 4 at once on Kayak above, or launch each Google Flights airport in one tap:</p>
+          <div class="all4-gf-grid">
+            <a class="btn btn-secondary btn-sm" id="gfLinkAUS" href="#" target="_blank" rel="noopener noreferrer">AUS ↗</a>
+            <a class="btn btn-secondary btn-sm" id="gfLinkIAH" href="#" target="_blank" rel="noopener noreferrer">IAH ↗</a>
+            <a class="btn btn-secondary btn-sm" id="gfLinkDFW" href="#" target="_blank" rel="noopener noreferrer">DFW ↗</a>
+            <a class="btn btn-secondary btn-sm" id="gfLinkSAT" href="#" target="_blank" rel="noopener noreferrer">SAT ↗</a>
+          </div>
+
+          <div class="saved-all4-row" id="savedAll4View">
+            <a class="btn btn-secondary btn-sm btn-grow" id="openSavedAll4Link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Open Saved All-4 Google Flights ↗</a>
+            <button type="button" class="text-btn" id="toggleEditAll4UrlBtn" style="font-size:13px; margin:0; padding:6px 4px;">+ Save All-4 Google Flights URL</button>
+          </div>
+
+          <div id="editAll4UrlBox" style="display:none; margin-top:10px;">
+            <input class="input" type="url" id="customAll4UrlInput" placeholder="Paste Google Flights URL with AUS+IAH+DFW+SAT..." style="margin-bottom:8px; font-size:14px;" />
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm btn-grow" id="saveCustomAll4UrlBtn">Save Link</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearCustomAll4UrlBtn">Clear</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="cancelCustomAll4UrlBtn">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:10px;" id="secondaryFlightLinksRow">
           <a class="btn btn-secondary btn-sm btn-grow" id="kayakLaunchLink" href="#" target="_blank" rel="noopener noreferrer">Kayak ↗</a>
           <a class="btn btn-secondary btn-sm btn-grow" id="skyscannerLaunchLink" href="#" target="_blank" rel="noopener noreferrer">Skyscanner ↗</a>
           <a class="btn btn-secondary btn-sm btn-grow" id="exploreLaunchLink" href="#" target="_blank" rel="noopener noreferrer">Explore ↗</a>
@@ -1921,7 +1981,8 @@
             dest: 'TPE',
             outboundDate: '2027-10-16',
             returnDate: '2027-10-24',
-            datesSynced: true
+            datesSynced: true,
+            customAll4Url: ''
           },
           flights: [],
           itinerary: {
@@ -2509,23 +2570,101 @@
 
         const dest = (fs.dest || 'TPE').trim().toUpperCase() || 'TPE';
         const origin = fs.origin || 'AUS';
+        const isAll4 = origin.includes(',');
         const outDate = fs.outboundDate || state.trip.departDate;
         const retDate = fs.returnDate || state.trip.returnDate;
 
-        document.getElementById('googleFlightsLaunchLink').href = buildGoogleFlightsUrl(origin, dest, outDate, retDate);
-
-        // Secondary power-search links
         const kayakOrigin = origin.replace(/\s+/g, '');
-        document.getElementById('kayakLaunchLink').href =
-          `https://www.kayak.com/flights/${encodeURIComponent(kayakOrigin).replace(/%2C/gi, ',')}-${encodeURIComponent(dest)}/${outDate}/${retDate}?sort=bestflight_a`;
+        const kayakUrl = `https://www.kayak.com/flights/${encodeURIComponent(kayakOrigin).replace(/%2C/gi, ',')}-${encodeURIComponent(dest)}/${outDate}/${retDate}?sort=bestflight_a`;
 
-        const singleOrigin = origin.includes(',') ? 'aus' : origin.toLowerCase();
+        const primaryLink = document.getElementById('googleFlightsLaunchLink');
+        const primaryText = document.getElementById('primaryFlightLaunchText');
+        const all4Panel = document.getElementById('all4Panel');
+        const kayakBtn = document.getElementById('kayakLaunchLink');
+
+        if (isAll4) {
+          primaryLink.href = kayakUrl;
+          primaryText.textContent = 'Search All 4 on Kayak ↗';
+          all4Panel.classList.add('visible');
+          kayakBtn.style.display = 'none';
+
+          ['AUS', 'IAH', 'DFW', 'SAT'].forEach((code) => {
+            document.getElementById(`gfLink${code}`).href = buildGoogleFlightsUrl(code, dest, outDate, retDate);
+          });
+
+          const savedUrl = sanitizeUrl(fs.customAll4Url);
+          const savedBtn = document.getElementById('openSavedAll4Link');
+          const editToggleBtn = document.getElementById('toggleEditAll4UrlBtn');
+          if (savedUrl) {
+            savedBtn.href = savedUrl;
+            savedBtn.style.display = 'inline-flex';
+            editToggleBtn.textContent = 'Edit';
+          } else {
+            savedBtn.style.display = 'none';
+            editToggleBtn.textContent = '+ Save All-4 Google Flights URL';
+          }
+        } else {
+          primaryLink.href = buildGoogleFlightsUrl(origin, dest, outDate, retDate);
+          primaryText.textContent = `Search ${origin} → ${dest} on Google Flights`;
+          all4Panel.classList.remove('visible');
+          kayakBtn.style.display = 'inline-flex';
+          kayakBtn.href = kayakUrl;
+        }
+
+        const singleOrigin = isAll4 ? 'aus' : origin.toLowerCase();
         document.getElementById('skyscannerLaunchLink').href =
           `https://www.skyscanner.com/transport/flights/${singleOrigin}/${dest.toLowerCase()}/${formatSkyDate(outDate)}/${formatSkyDate(retDate)}/`;
 
+        const exploreOrigin = isAll4 ? 'Texas' : origin;
         document.getElementById('exploreLaunchLink').href =
-          `https://www.google.com/travel/explore?q=Flights+to+Taiwan+from+${encodeURIComponent(origin).replace(/%2C/gi, ',')}&curr=USD`;
+          `https://www.google.com/travel/explore?q=Flights+to+Taiwan+from+${encodeURIComponent(exploreOrigin)}&curr=USD`;
       }
+
+      document.getElementById('toggleEditAll4UrlBtn').addEventListener('click', () => {
+        const box = document.getElementById('editAll4UrlBox');
+        const open = box.style.display === 'none';
+        box.style.display = open ? 'block' : 'none';
+        if (open) {
+          const inp = document.getElementById('customAll4UrlInput');
+          inp.value = state.flightSearch.customAll4Url || '';
+          setTimeout(() => inp.focus(), 80);
+        }
+      });
+
+      document.getElementById('cancelCustomAll4UrlBtn').addEventListener('click', () => {
+        document.getElementById('editAll4UrlBox').style.display = 'none';
+      });
+
+      document.getElementById('saveCustomAll4UrlBtn').addEventListener('click', () => {
+        const raw = document.getElementById('customAll4UrlInput').value.trim();
+        if (!raw) {
+          state.flightSearch.customAll4Url = '';
+          saveState();
+          renderFlightSearch();
+          document.getElementById('editAll4UrlBox').style.display = 'none';
+          showToast('Saved link cleared');
+          return;
+        }
+        const safe = sanitizeUrl(raw);
+        if (!safe) {
+          showToast('Please paste a valid https:// URL');
+          return;
+        }
+        state.flightSearch.customAll4Url = safe;
+        saveState();
+        renderFlightSearch();
+        document.getElementById('editAll4UrlBox').style.display = 'none';
+        showToast('Saved All-4 Google Flights link');
+      });
+
+      document.getElementById('clearCustomAll4UrlBtn').addEventListener('click', () => {
+        state.flightSearch.customAll4Url = '';
+        document.getElementById('customAll4UrlInput').value = '';
+        saveState();
+        renderFlightSearch();
+        document.getElementById('editAll4UrlBox').style.display = 'none';
+        showToast('Saved link cleared');
+      });
 
       document.getElementById('airportSelector').addEventListener('click', (e) => {
         const btn = e.target.closest('.airport-btn');
